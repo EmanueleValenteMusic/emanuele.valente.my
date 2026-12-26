@@ -17,7 +17,7 @@
 </script>
 
 <section id="formazione" class="ev-section" aria-labelledby="heading-formazione">
-	<SectionHeading id="formazione" index="02" title={ui.education.title} meta="2009-2025" />
+	<SectionHeading id="formazione" index="02" title={ui.education.title} meta="2009-2026" />
 
 	<SectionPhoto
 		src={photo.src}

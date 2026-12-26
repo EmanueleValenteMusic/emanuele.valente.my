@@ -58,7 +58,7 @@ export const education: EducationItem[] = [
 export const workshops: WorkshopItem[] = [
 	{
 		id: 'ws-tetracordo',
-		period: '2015-2022',
+		period: '2015-2026',
 		name: 'Tetracordo',
 		location: 'Isernia',
 		url: 'https://www.tetracordojazz.org/home',

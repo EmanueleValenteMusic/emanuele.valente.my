@@ -108,7 +108,7 @@ export const enBundle: LocaleBundle = {
 	workshops: [
 		{
 			id: 'ws-tetracordo',
-			period: '2015-2022',
+			period: '2015-2026',
 			name: 'Tetracordo',
 			location: 'Isernia',
 			url: 'https://www.tetracordojazz.org/home',
@@ -389,6 +389,16 @@ export const enBundle: LocaleBundle = {
 					format: 'CD'
 				}
 			],
+			youtubeVideos: [
+				{
+					id: '4JeEMJQaRyo',
+					title: 'Truffle Valley Boys - I Hear A Choo Choo Coming',
+					date: '2022-04-01',
+					year: 2022,
+					duration: '1:43',
+					category: 'live'
+				}
+			],
 			links: [
 				{ label: 'trufflevalleyboys.com', url: 'https://www.trufflevalleyboys.com/' },
 				{ label: 'Show archive', url: 'https://www.trufflevalleyboys.com/shows.html' }
@@ -564,7 +574,7 @@ export const enBundle: LocaleBundle = {
 			shortDescription:
 				'Festival, international workshops, and ensemble founded in Isernia, also hosted in Spoleto and Vilnius.',
 			fullDescription: [
-				'Connected to the annual Tetracordo workshops in Isernia (2015-2022), he performed regularly with the Tetracordo Ensemble at the Festival dei Due Mondi in Spoleto (Casa Menotti, 2017 and 2018), Jazz Cellar 11 in Vilnius (Lithuania, 2019), and across editions of the Molise festival.'
+				'Connected to the annual Tetracordo workshops in Isernia (2015-2026), he performed regularly with the Tetracordo Ensemble at the Festival dei Due Mondi in Spoleto (Casa Menotti, 2017 and 2018), Jazz Cellar 11 in Vilnius (Lithuania, 2019), and across editions of the Molise festival.'
 			],
 			image: {
 				src: './images/projects/tetracordo.jpg',

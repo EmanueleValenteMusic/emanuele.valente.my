@@ -73,6 +73,16 @@ export const projects: MusicProject[] = [
 				format: 'CD'
 			}
 		],
+		youtubeVideos: [
+			{
+				id: '4JeEMJQaRyo',
+				title: 'Truffle Valley Boys - I Hear A Choo Choo Coming',
+				date: '2022-04-01',
+				year: 2022,
+				duration: '1:43',
+				category: 'live'
+			}
+		],
 		links: [
 			{ label: 'trufflevalleyboys.com', url: 'https://www.trufflevalleyboys.com/' },
 			{ label: 'Archivio date', url: 'https://www.trufflevalleyboys.com/shows.html' }
@@ -248,7 +258,7 @@ export const projects: MusicProject[] = [
 		shortDescription:
 			'Festival, seminari internazionali ed ensemble nato a Isernia, ospitato anche a Spoleto e Vilnius.',
 		fullDescription: [
-			'Legato ai workshop annuali del Tetracordo di Isernia (2015-2022), ha suonato stabilmente nel Tetracordo Ensemble partecipando al Festival dei Due Mondi di Spoleto (Casa Menotti, 2017 e 2018), al club Jazz Cellar 11 di Vilnius (Lituania, 2019) e alle edizioni del festival molisano.'
+			'Legato ai workshop annuali del Tetracordo di Isernia (2015-2026), ha suonato stabilmente nel Tetracordo Ensemble partecipando al Festival dei Due Mondi di Spoleto (Casa Menotti, 2017 e 2018), al club Jazz Cellar 11 di Vilnius (Lituania, 2019) e alle edizioni del festival molisano.'
 		],
 		image: {
 			src: './images/projects/tetracordo.jpg',
