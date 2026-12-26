@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    rect { fill: #F7F6F2; stroke: #111110; stroke-width: 3; }
+    text { fill: #111110; font-family: ui-monospace, Menlo, monospace; font-size: 26px; font-weight: 600; letter-spacing: -0.04em; }
+    circle { fill: #B94218; }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #0E0E0D; stroke: #EDEDEA; }
+      text { fill: #EDEDEA; }
+      circle { fill: #EA6A38; }
+    }
+  </style>
+  <rect x="2" y="2" width="60" height="60" />
+  <text x="30" y="41" text-anchor="middle">EV</text>
+  <circle cx="51" cy="14" r="4" />
+</svg>

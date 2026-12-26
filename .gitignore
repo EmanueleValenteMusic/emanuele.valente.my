@@ -1,0 +1,26 @@
+# Dependencies & build output
+node_modules/
+/.svelte-kit/
+/build/
+
+# Environment & logs
+/.env
+/.env.*
+!.env.example
+*.log
+npm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Local raw source folders (optimized assets live in static/)
+/foto/
+/Concerti/
+/concerti/
+
+# Local CV working folder (contains private 2022 CV; public CV is served from static/cv/)
+/cv/

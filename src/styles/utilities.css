@@ -1,0 +1,75 @@
+.skip-link {
+	position: fixed;
+	top: -100%;
+	left: var(--s-4);
+	z-index: 100;
+	padding: var(--s-2) var(--s-4);
+	background: var(--inv-bg);
+	color: var(--inv-ink);
+	font-size: var(--text-xs);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+.skip-link:focus {
+	top: var(--s-4);
+}
+
+:focus-visible {
+	outline: 1.5px solid var(--accent);
+	outline-offset: 3px;
+}
+
+.ev-section {
+	padding-block: clamp(3.75rem, 8.5vh, 6.5rem);
+	scroll-margin-top: var(--s-6);
+}
+
+.ev-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--s-2);
+	padding: 6px 12px;
+	border: 1px solid var(--border-strong);
+	font-size: var(--text-xs);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	transition:
+		background-color var(--dur-fast) var(--ease-editorial),
+		color var(--dur-fast) var(--ease-editorial),
+		border-color var(--dur-fast) var(--ease-editorial);
+}
+
+.ev-btn:hover,
+.ev-btn:focus-visible {
+	background: var(--inv-bg);
+	color: var(--inv-ink);
+}
+
+.ev-btn--inv {
+	background: var(--inv-bg);
+	color: var(--inv-ink);
+}
+
+.ev-btn--inv:hover,
+.ev-btn--inv:focus-visible {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: #fff;
+}
+
+.ev-btn--ghost {
+	border-color: var(--border);
+	color: var(--ink-muted);
+}
+
+.img-bw {
+	filter: grayscale(100%) contrast(1.06);
+}
+
+.ev-btn--ghost:hover,
+.ev-btn--ghost:focus-visible {
+	border-color: var(--border-strong);
+	background: transparent;
+	color: var(--ink);
+}

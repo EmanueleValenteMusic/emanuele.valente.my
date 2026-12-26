@@ -1,0 +1,76 @@
+:root {
+	/* Font */
+	--font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+		'Liberation Mono', monospace;
+
+	/* Type scale */
+	--text-xs: 0.6875rem; /* 11px */
+	--text-sm: 0.78125rem; /* 12.5px */
+	--text-base: 0.875rem; /* 14px */
+	--text-md: 0.9375rem; /* 15px */
+	--text-lg: 1.125rem; /* 18px */
+	--text-display: clamp(1.6rem, 3.6vw, 2.65rem);
+
+	/* Spacing (4px base) */
+	--s-1: 4px;
+	--s-2: 8px;
+	--s-3: 12px;
+	--s-4: 16px;
+	--s-6: 24px;
+	--s-8: 32px;
+	--s-12: 48px;
+	--s-16: 64px;
+	--s-24: 96px;
+
+	/* Layout */
+	--content-max: 820px;
+	--sidenav-w: 168px;
+	--page-px: 16px;
+
+	/* Z-index layers */
+	--z-content: 1;
+	--z-sidenav: 20;
+	--z-floating: 30;
+	--z-drawer: 40;
+	--z-gate: 50;
+	--z-lightbox: 60;
+}
+
+@media (min-width: 640px) {
+	:root {
+		--page-px: 24px;
+	}
+}
+
+/* Light theme (default) */
+:root,
+[data-theme='light'] {
+	color-scheme: light;
+	--bg: #f7f6f2;
+	--bg-elevated: #efece4;
+	--bg-translucent: rgba(247, 246, 242, 0.96);
+	--ink: #111110;
+	--ink-muted: #5e5d58;
+	--border: #dad7ce;
+	--border-strong: #111110;
+	--accent: #b94218;
+	--inv-bg: #111110;
+	--inv-ink: #f7f6f2;
+	--lightbox-bg: rgba(10, 10, 9, 0.98);
+}
+
+/* Dark theme */
+[data-theme='dark'] {
+	color-scheme: dark;
+	--bg: #0e0e0d;
+	--bg-elevated: #181816;
+	--bg-translucent: rgba(14, 14, 13, 0.96);
+	--ink: #ededea;
+	--ink-muted: #94938c;
+	--border: #282824;
+	--border-strong: #ededea;
+	--accent: #ea6a38;
+	--inv-bg: #ededea;
+	--inv-ink: #0e0e0d;
+	--lightbox-bg: rgba(6, 6, 5, 0.98);
+}

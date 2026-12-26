@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="it">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#0E0E0D" media="(prefers-color-scheme: dark)" />
+		<script>
+			(() => {
+				try {
+					const stored = localStorage.getItem('ev-theme');
+					const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches
+						? 'dark'
+						: 'light';
+					document.documentElement.dataset.theme =
+						stored === 'dark' || stored === 'light' ? stored : preferred;
+				} catch {
+					document.documentElement.dataset.theme = 'light';
+				}
+			})();
+		</script>
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

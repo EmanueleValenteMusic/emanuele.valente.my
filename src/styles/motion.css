@@ -1,0 +1,78 @@
+:root {
+	--dur-instant: 90ms;
+	--dur-fast: 160ms;
+	--dur-base: 280ms;
+	--dur-slow: 420ms;
+	--dur-gate: 560ms;
+
+	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+	--ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes ev-rise {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes ev-fade {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes ev-portrait {
+	from {
+		opacity: 0;
+		transform: scale(1.02);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+.accordion-panel {
+	display: grid;
+	grid-template-rows: 0fr;
+	opacity: 0;
+	transition:
+		grid-template-rows var(--dur-base) var(--ease-out-expo),
+		opacity var(--dur-fast) var(--ease-editorial);
+}
+
+.accordion-panel.open {
+	grid-template-rows: 1fr;
+	opacity: 1;
+}
+
+.accordion-inner {
+	overflow: hidden;
+}
+
+/* Sibling dimming for index lists on pointer devices */
+@media (hover: hover) and (pointer: fine) {
+	.dim-list:hover .dim-row:not(:hover) {
+		opacity: 0.44;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
