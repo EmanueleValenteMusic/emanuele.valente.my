@@ -67,7 +67,7 @@
 	}
 
 	.sidenav-link:hover {
-		color: var(--ink);
+		color: var(--accent);
 	}
 
 	.sidenav-link:focus:not(:focus-visible) {
@@ -84,6 +84,12 @@
 	}
 
 	.sec-idx {
-		opacity: 0.7;
+		color: var(--accent);
+		opacity: 1;
+		font-weight: 500;
+	}
+
+	.sidenav-link.active .sec-idx {
+		color: var(--accent-on-inv);
 	}
 </style>

@@ -19,7 +19,7 @@ export const teachingRoles: TeachingRole[] = [
 		category: 'public-school',
 		period: '2024-2025',
 		role: 'Docente di Musica',
-		institution: "IC Sant'Olcese e Serra Riccò",
+		institution: "IC Serra Riccò e Sant'Olcese",
 		location: 'Genova',
 		url: 'https://www.icserrariccosantolcese.edu.it/',
 		status: 'past'

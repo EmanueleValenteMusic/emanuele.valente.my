@@ -1,19 +1,15 @@
 <script lang="ts">
 	import type { Profile } from '$lib/types/content';
-	import type { ThemeMode } from '$lib/types/theme';
 	import type { UiStrings } from '$lib/types/i18n';
 	import { itUi } from '$lib/i18n/it/ui';
-	import ThemeToggle from '$lib/components/ui/ThemeToggle.svelte';
 	import { openMailClient } from '$lib/logic/email';
 
 	type Props = {
 		profile: Profile;
 		isOpen: boolean;
 		timeText: string;
-		theme: ThemeMode;
 		ui?: UiStrings;
 		onEnter: () => void;
-		onToggleTheme: () => void;
 		onToggleLocale: () => void;
 	};
 
@@ -21,13 +17,10 @@
 		profile,
 		isOpen,
 		timeText,
-		theme,
 		ui = itUi,
 		onEnter,
-		onToggleTheme,
 		onToggleLocale
 	}: Props = $props();
-	let enterBtn = $state<HTMLButtonElement | null>(null);
 
 	function handleKeydown(e: KeyboardEvent) {
 		if (!isOpen) return;
@@ -41,7 +34,6 @@
 		if (isOpen) {
 			const prevOverflow = document.body.style.overflow;
 			document.body.style.overflow = 'hidden';
-			requestAnimationFrame(() => enterBtn?.focus({ preventScroll: true }));
 			return () => {
 				document.body.style.overflow = prevOverflow;
 			};
@@ -78,7 +70,6 @@
 		</div>
 		<div class="gate-meta">
 			<span class="gate-loc caps tnum muted">{profile.location} · {timeText}</span>
-			<ThemeToggle {theme} onToggle={onToggleTheme} {ui} />
 			<button
 				type="button"
 				class="gate-lang caps"
@@ -98,12 +89,7 @@
 			<p class="gate-tagline muted">{profile.tagline}</p>
 
 			<div class="gate-cta-row">
-				<button
-					bind:this={enterBtn}
-					type="button"
-					class="ev-btn ev-btn--inv gate-enter"
-					onclick={onEnter}
-				>
+				<button type="button" class="ev-btn ev-btn--inv gate-enter" onclick={onEnter}>
 					<span>{ui.gate.enter}</span>
 					<span aria-hidden="true">↓</span>
 				</button>
@@ -139,7 +125,7 @@
 		--ink-subtle: #848480;
 		--border: rgba(245, 244, 240, 0.22);
 		--border-strong: rgba(245, 244, 240, 0.5);
-		--accent: #f5f4f0;
+		--accent: #ea6a38;
 		--inv-bg: #f5f4f0;
 		--inv-ink: #080808;
 		--grain-opacity: 0.1;
@@ -284,8 +270,8 @@
 
 	.gate-lang:hover,
 	.gate-lang:focus-visible {
-		color: var(--ink);
-		border-color: var(--border);
+		color: var(--accent);
+		border-color: var(--accent);
 	}
 
 	.gate-loc {
@@ -338,6 +324,7 @@
 
 	.gate-roles {
 		font-size: var(--text-base);
+		font-weight: 500;
 		color: var(--accent);
 		text-shadow: 0 2px 16px rgba(0, 0, 0, 0.72);
 	}
@@ -363,9 +350,9 @@
 
 	.gate-enter:hover,
 	.gate-enter:focus-visible {
-		background: #ffffff;
-		border-color: #ffffff;
-		color: #080808;
+		background: var(--accent);
+		border-color: var(--accent);
+		color: #ffffff;
 	}
 
 	.gate-mail {

@@ -12,7 +12,7 @@ export const enBundle: LocaleBundle = {
 		location: 'Genoa, Italy',
 		timezone: 'Europe/Rome',
 		domain: 'emanuele.valente.my',
-		tagline: 'Jazz · Bluegrass · Classical · Teaching · Software',
+		tagline: 'Jazz · Bluegrass · Classical',
 		portraitSrc: './images/portrait/emanuele-gate.jpg',
 		portraitAlt: 'Emanuele Valente playing double bass live',
 		lastUpdated: '2026-12-26',
@@ -32,7 +32,7 @@ export const enBundle: LocaleBundle = {
 			'Originally from Monteroduni (IS), he began studying classical double bass before earning degrees in jazz double bass and jazz composition between the L. Perosi Conservatory in Campobasso and the N. Paganini Conservatory in Genoa. He deepened his jazz language through seminars and masterclasses with international masters including Barry Harris, Ari Roland, Pasquale and Luigi Grasso, Tom Kirkpatrick, Scott Hamilton, Dado Moroni, Riccardo Zegna, and Massimo Faraò.',
 			'On the jazz, swing, and bluegrass scene, he collaborates regularly with historic Genoa clubs such as Count Basie Jazz Club and Louisiana Jazz Club, sharing the stage with musicians including Andrea Pozza, Jim Rotondi (Jim Rotondi Italian Quartet), Alessio Menconi, Gianluca Tagliazucchi, Sandro Gibellini, Mauro Negri, Anna Sini, and Mila Ogliastro. He plays bass ukulele with the quartet Uke Swing (1940s and 1950s Italian swing), double bass with The Truffle Valley Boys (over 280 European concerts, an extensive discography, and inclusion in the permanent exhibition of the Bluegrass Music Hall of Fame in Owensboro, Kentucky), and performs with the Susanna Massetti 4et (Romania Tour 2026) and the Tetracordo Ensemble (Isernia, Festival dei Due Mondi in Spoleto, Vilnius).',
 			"In the classical, orchestral, and theatrical fields, he plays double bass with the Nuova Orchestra Genovese ETS, taking part in string orchestra and symphonic-chamber productions in Genoa and Liguria. Since 2015 he has performed with the Atlantic Jazz Band in the stage production La Leggenda del Pianista sull'Oceano starring Igor Chierici (Borgio Verezzi Theatre Festival, Cervo Chamber Music Festival, and a tour in Sicily), while also performing gypsy jazz and manouche repertoire with groups such as Les Garçons de Belleville and Madame Belleville. In the studio, he recorded double bass for singer-songwriter Pamela Guglielmetti's album Cammino controvento (2021).",
-			'Alongside his performing career, he teaches music in public schools at IC Voltri 1 in Genoa (winner of the 2025 PNRR2 public competition and certified for teaching class A-30 at the N. Paganini Conservatory), following previous positions at Istituto Champagnat and the Teglia, San Teodoro, and Sant\'Olcese / Serra Riccò comprehensive schools. He also teaches electric bass (AdoBand rock ensemble) and double bass across all youth orchestras at Trillargento, pursues photography, and builds open-source web applications for music education.'
+			'Alongside his performing career, he teaches music in public schools at IC Voltri 1 in Genoa (winner of the 2025 PNRR2 public competition and certified for teaching class A-30 at the N. Paganini Conservatory), following previous positions at Istituto Champagnat and the Teglia, San Teodoro, and Serra Riccò e Sant\'Olcese comprehensive schools. He also teaches electric bass (AdoBand rock ensemble) and double bass across all youth orchestras at Trillargento, pursues photography, and builds open-source web applications for music education.'
 		],
 		highlights: [
 			{ label: 'Base', value: 'Genoa, Italy' },
@@ -184,7 +184,7 @@ export const enBundle: LocaleBundle = {
 			category: 'public-school',
 			period: '2024-2025',
 			role: 'Music Teacher',
-			institution: "IC Sant'Olcese e Serra Riccò",
+			institution: "IC Serra Riccò e Sant'Olcese",
 			location: 'Genoa',
 			url: 'https://www.icserrariccosantolcese.edu.it/',
 			status: 'past'

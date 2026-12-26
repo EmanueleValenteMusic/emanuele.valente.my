@@ -32,7 +32,7 @@ Censimento aggiornato dei dati verificati e integrati in `emanuele.valente.my` e
 | Periodo | Ruolo | Istituto | Note / Fonte |
 |---|---|---|---|
 | **2025–2027** (A.S. 2025/26, 2026/27) | Docente di ruolo | **IC Voltri 1**, Genova | `Di ruolo`, vincitore **Concorso 2025 PNRR2** `[UTENTE]` |
-| **2024–2025** | Docente di Musica | **IC Sant'Olcese e Serra Riccò** (GE) | `[UTENTE]` |
+| **2024–2025** | Docente di Musica | **IC Serra Riccò e Sant'Olcese** (GE) | `[UTENTE]` |
 | **2023–2024** | Docente di Musica | **IC San Teodoro**, Genova | `[UTENTE]` |
 | **2022–2023** | Docente di Musica | **IC Teglia**, Genova | `[UTENTE]` |
 | **2021–2024** | Docente di Musica | **Istituto Champagnat**, Genova | Scuola secondaria `[UTENTE]` |

@@ -59,7 +59,7 @@
 
 	.photo-trigger:hover,
 	.photo-trigger:focus-visible {
-		border-color: var(--border-strong);
+		border-color: var(--accent);
 	}
 
 	.photo-trigger:hover img,

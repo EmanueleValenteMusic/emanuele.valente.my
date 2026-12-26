@@ -160,8 +160,8 @@
 
 	.filter-tab:hover,
 	.filter-tab:focus-visible {
-		border-color: var(--border-strong);
-		color: var(--ink);
+		border-color: var(--accent);
+		color: var(--accent);
 	}
 
 	.filter-tab.active {
@@ -208,12 +208,19 @@
 		transform: scale(1.03);
 	}
 
-	.photo-card:hover .photo-frame {
-		border-color: var(--border-strong);
+	.photo-card:hover .photo-frame,
+	.photo-card:focus-visible .photo-frame {
+		border-color: var(--accent);
+	}
+
+	.photo-card:hover .photo-num,
+	.photo-card:focus-visible .photo-num {
+		color: var(--accent);
 	}
 
 	.photo-num {
 		font-size: var(--text-xs);
+		transition: color var(--dur-fast) var(--ease-editorial);
 	}
 
 	.photo-more {

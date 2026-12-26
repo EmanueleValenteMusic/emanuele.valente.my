@@ -42,8 +42,9 @@
 
 .ev-btn:hover,
 .ev-btn:focus-visible {
-	background: var(--inv-bg);
-	color: var(--inv-ink);
+	background: var(--accent);
+	border-color: var(--accent);
+	color: #ffffff;
 }
 
 .ev-btn--inv {
@@ -69,7 +70,7 @@
 
 .ev-btn--ghost:hover,
 .ev-btn--ghost:focus-visible {
-	border-color: var(--border-strong);
+	border-color: var(--accent);
 	background: transparent;
-	color: var(--ink);
+	color: var(--accent);
 }

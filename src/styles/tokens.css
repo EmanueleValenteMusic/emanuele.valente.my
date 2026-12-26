@@ -57,6 +57,7 @@
 	--border: #dad7ce;
 	--border-strong: #111110;
 	--accent: #b94218;
+	--accent-on-inv: #ea6a38;
 	--inv-bg: #111110;
 	--inv-ink: #f7f6f2;
 	--lightbox-bg: rgba(10, 10, 9, 0.98);
@@ -75,6 +76,7 @@
 	--border: #282824;
 	--border-strong: #ededea;
 	--accent: #ea6a38;
+	--accent-on-inv: #b94218;
 	--inv-bg: #ededea;
 	--inv-ink: #0e0e0d;
 	--lightbox-bg: rgba(6, 6, 5, 0.98);

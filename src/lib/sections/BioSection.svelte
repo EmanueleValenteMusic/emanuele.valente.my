@@ -24,7 +24,7 @@
 		src={photo.src}
 		alt={photo.alt}
 		label={ui.bio.photoLabel}
-		objectPosition="center 65%"
+		objectPosition="center 94%"
 		{ui}
 	/>
 
@@ -79,7 +79,7 @@
 		font-size: var(--text-sm);
 		line-height: 1.75;
 		padding-left: var(--s-4);
-		border-left: 1px solid var(--border);
+		border-left: 2px solid var(--accent);
 	}
 
 	.highlights {

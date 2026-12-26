@@ -152,10 +152,8 @@
 	profile={bundle.profile}
 	isOpen={gateCtrl.isOpen}
 	timeText={clock.timeText}
-	theme={themeCtrl.current}
 	ui={bundle.ui}
 	onEnter={gateCtrl.enter}
-	onToggleTheme={themeCtrl.toggle}
 	onToggleLocale={localeCtrl.toggle}
 />
 

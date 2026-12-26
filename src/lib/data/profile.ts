@@ -8,7 +8,7 @@ export const profile: Profile = {
 	location: 'Genova, Italia',
 	timezone: 'Europe/Rome',
 	domain: 'emanuele.valente.my',
-	tagline: 'Jazz · Bluegrass · Classica · Didattica · Software',
+	tagline: 'Jazz · Bluegrass · Classica',
 	portraitSrc: './images/portrait/emanuele-gate.jpg',
 	portraitAlt: 'Emanuele Valente al contrabbasso dal vivo',
 	lastUpdated: '2026-12-26',

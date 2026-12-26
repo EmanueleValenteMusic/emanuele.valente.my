@@ -36,7 +36,7 @@
 	<ul class="sw-list dim-list">
 		{#each projects as repo, i (repo.id)}
 			<li class="sw-row dim-row">
-				<span class="sw-idx tnum muted">{String(i + 1).padStart(2, '0')}</span>
+				<span class="sw-idx tnum accent">{String(i + 1).padStart(2, '0')}</span>
 				<div class="sw-grid">
 					<div class="sw-main">
 						<div class="sw-head">
@@ -187,7 +187,7 @@
 
 	.sw-shot:hover,
 	.sw-shot:focus-visible {
-		border-color: var(--border-strong);
+		border-color: var(--accent);
 	}
 
 	.sw-shot:hover img {

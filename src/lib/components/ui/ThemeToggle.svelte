@@ -42,8 +42,8 @@
 
 	.theme-toggle:hover,
 	.theme-toggle:focus-visible {
-		color: var(--ink);
-		border-color: var(--border);
+		color: var(--accent);
+		border-color: var(--accent);
 	}
 
 	.theme-toggle.compact {

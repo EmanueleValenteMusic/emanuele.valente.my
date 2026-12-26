@@ -161,7 +161,7 @@
 
 	.bar-btn:hover,
 	.bar-btn:focus-visible {
-		color: var(--ink);
+		color: var(--accent);
 	}
 
 	.bar-home {
@@ -239,6 +239,6 @@
 	}
 
 	.drawer-link.active .accent {
-		color: inherit;
+		color: var(--accent-on-inv);
 	}
 </style>

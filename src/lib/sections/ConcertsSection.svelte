@@ -260,7 +260,7 @@
 
 	.live-card:hover,
 	.live-card:focus-visible {
-		border-color: var(--border-strong);
+		border-color: var(--accent);
 	}
 
 	.live-card:hover img,
@@ -298,8 +298,8 @@
 
 	.filter-tab:hover,
 	.filter-tab:focus-visible {
-		border-color: var(--border-strong);
-		color: var(--ink);
+		border-color: var(--accent);
+		color: var(--accent);
 	}
 
 	.filter-tab.active {
@@ -329,7 +329,7 @@
 	}
 
 	.search-input:focus {
-		border-color: var(--border-strong);
+		border-color: var(--accent);
 		outline: none;
 	}
 
@@ -356,7 +356,12 @@
 		text-align: left;
 	}
 
-	.year-trigger:hover .year-label {
+	.year-trigger:hover .year-label,
+	.year-trigger:focus-visible .year-label,
+	.year-trigger[aria-expanded='true'] .year-label,
+	.year-trigger:hover .year-toggle,
+	.year-trigger:focus-visible .year-toggle,
+	.year-trigger[aria-expanded='true'] .year-toggle {
 		color: var(--accent);
 	}
 
@@ -369,6 +374,7 @@
 	.year-count,
 	.year-toggle {
 		font-size: var(--text-xs);
+		transition: color var(--dur-fast) var(--ease-editorial);
 	}
 
 	.concert-list {
