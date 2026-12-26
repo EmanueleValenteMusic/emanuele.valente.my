@@ -2,9 +2,9 @@ import type { UiStrings } from '$lib/types/i18n';
 
 export const itUi: UiStrings = {
 	meta: {
-		title: 'Emanuele Valente - Contrabbassista, Bassista e Docente',
+		title: 'Emanuele Valente - Contrabbassista, Bassista, Compositore e Docente a Genova',
 		description:
-			'Portfolio e curriculum di Emanuele Valente: contrabbassista, bassista jazz e bluegrass, docente di musica a Genova, The Truffle Valley Boys e software didattico.',
+			'Sito ufficiale, portfolio e CV di Emanuele Valente: contrabbassista e bassista jazz, bluegrass e classico a Genova, compositore, docente di musica (A-30), The Truffle Valley Boys, Count Basie Jazz Club e software didattico.',
 		skipToContent: 'Salta al contenuto'
 	},
 	theme: {

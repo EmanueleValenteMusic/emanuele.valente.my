@@ -33,27 +33,76 @@
 	let bundle = $derived(getLocaleBundle(localeCtrl.current));
 	const clock = createClock('Europe/Rome');
 
-	let jsonLd = $derived(
-		JSON.stringify({
+	let jsonLd = $derived.by(() => {
+		const siteUrl = `https://${bundle.profile.domain}/`;
+		const websiteId = `${siteUrl}#website`;
+		const personId = `${siteUrl}#person`;
+		const isIt = localeCtrl.current === 'it';
+		return JSON.stringify({
 			'@context': 'https://schema.org',
-			'@type': 'Person',
-			name: bundle.profile.fullName,
-			alternateName: bundle.profile.handle,
-			jobTitle: bundle.profile.roles.join(', '),
-			url: `https://${bundle.profile.domain}/`,
-			image: `https://${bundle.profile.domain}/${bundle.profile.portraitSrc.replace(/^\.?\//, '')}`,
-			address: {
-				'@type': 'PostalAddress',
-				addressLocality: 'Genova',
-				addressCountry: 'IT'
-			},
-			alumniOf: [
-				{ '@type': 'CollegeOrUniversity', name: 'Conservatorio Niccolò Paganini di Genova' },
-				{ '@type': 'CollegeOrUniversity', name: 'Conservatorio Lorenzo Perosi di Campobasso' }
-			],
-			sameAs: bundle.contactLinks.filter((l) => l.kind !== 'document').map((l) => l.href)
-		})
-	);
+			'@graph': [
+				{
+					'@type': 'WebSite',
+					'@id': websiteId,
+					url: siteUrl,
+					name: bundle.profile.fullName,
+					inLanguage: ['it-IT', 'en-US'],
+					publisher: { '@id': personId }
+				},
+				{
+					'@type': 'Person',
+					'@id': personId,
+					name: bundle.profile.fullName,
+					givenName: 'Emanuele',
+					familyName: 'Valente',
+					alternateName: bundle.profile.handle,
+					jobTitle: bundle.profile.roles.join(', '),
+					description: bundle.ui.meta.description,
+					url: siteUrl,
+					mainEntityOfPage: { '@id': websiteId },
+					image: `${siteUrl}${bundle.profile.portraitSrc.replace(/^\.?\//, '')}`,
+					address: {
+						'@type': 'PostalAddress',
+						addressLocality: 'Genova',
+						addressCountry: 'IT'
+					},
+					alumniOf: [
+						{ '@type': 'CollegeOrUniversity', name: 'Conservatorio Niccolò Paganini di Genova' },
+						{ '@type': 'CollegeOrUniversity', name: 'Conservatorio Lorenzo Perosi di Campobasso' }
+					],
+					worksFor: [
+						{ '@type': 'EducationalOrganization', name: 'Istituto Comprensivo Voltri 1' },
+						{ '@type': 'EducationalOrganization', name: 'Associazione Musicale Trillargento' }
+					],
+					memberOf: [
+						{ '@type': 'MusicGroup', name: 'The Truffle Valley Boys' },
+						{ '@type': 'MusicGroup', name: 'Nuova Orchestra Genovese' },
+						{ '@type': 'MusicGroup', name: 'Uke Swing' }
+					],
+					knowsAbout: isIt
+						? [
+								'Contrabbasso',
+								'Basso Elettrico',
+								'Jazz',
+								'Bluegrass',
+								'Musica Classica',
+								'Composizione',
+								'Didattica Musicale'
+							]
+						: [
+								'Double Bass',
+								'Electric Bass',
+								'Jazz',
+								'Bluegrass',
+								'Classical Music',
+								'Composition',
+								'Music Education'
+							],
+					sameAs: bundle.contactLinks.filter((l) => l.kind !== 'document').map((l) => l.href)
+				}
+			]
+		});
+	});
 
 	onMount(() => {
 		localeCtrl.syncDocumentLang();
@@ -80,8 +129,12 @@
 <svelte:head>
 	<title>{bundle.ui.meta.title}</title>
 	<meta name="description" content={bundle.ui.meta.description} />
+	<meta name="author" content={bundle.profile.fullName} />
 	<link rel="canonical" href="https://{bundle.profile.domain}/" />
 	<meta property="og:type" content="profile" />
+	<meta property="og:site_name" content={bundle.profile.fullName} />
+	<meta property="og:locale" content={localeCtrl.current === 'it' ? 'it_IT' : 'en_US'} />
+	<meta property="og:locale:alternate" content={localeCtrl.current === 'it' ? 'en_US' : 'it_IT'} />
 	<meta property="og:title" content={bundle.ui.meta.title} />
 	<meta property="og:description" content={bundle.profile.tagline} />
 	<meta property="og:url" content="https://{bundle.profile.domain}/" />
@@ -106,7 +159,11 @@
 	onToggleLocale={localeCtrl.toggle}
 />
 
-<div class="site-shell" inert={gateCtrl.isOpen} aria-hidden={gateCtrl.isOpen}>
+<div
+	class="site-shell"
+	inert={gateCtrl.isOpen && gateCtrl.hasInitialized}
+	aria-hidden={gateCtrl.isOpen && gateCtrl.hasInitialized ? true : undefined}
+>
 	<SideNav
 		sections={bundle.sections}
 		activeId={scrollSpy.activeId}
@@ -116,10 +173,10 @@
 
 	<main class="main-column">
 		<header class="page-intro">
-			<div class="intro-name caps">
+			<h1 class="intro-name caps">
 				<span>{bundle.profile.fullName}</span>
 				<span class="intro-kanji muted" lang="ja" aria-hidden="true">音楽</span>
-			</div>
+			</h1>
 			<div class="intro-sub muted">
 				{bundle.profile.roles.join(' · ')} ({bundle.profile.location})
 			</div>

@@ -102,7 +102,7 @@
 		</figure>
 
 		<div class="gate-identity">
-			<h1 class="gate-name">{profile.fullName}</h1>
+			<p class="gate-name">{profile.fullName}</p>
 			<p class="gate-roles">{profile.roles.join(' · ')}</p>
 			<p class="gate-tagline muted">{profile.tagline}</p>
 

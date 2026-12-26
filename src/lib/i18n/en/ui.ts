@@ -2,9 +2,9 @@ import type { UiStrings } from '$lib/types/i18n';
 
 export const enUi: UiStrings = {
 	meta: {
-		title: 'Emanuele Valente - Double Bassist, Bassist & Educator',
+		title: 'Emanuele Valente - Double Bassist, Bassist, Composer & Music Educator in Genoa',
 		description:
-			'Portfolio and CV of Emanuele Valente: jazz and bluegrass double bassist, electric bassist, music educator in Genoa, The Truffle Valley Boys, and educational software.',
+			'Official website, portfolio and CV of Emanuele Valente: jazz, bluegrass and classical double bassist and electric bassist in Genoa, Italy, composer, music educator, The Truffle Valley Boys, and educational software.',
 		skipToContent: 'Skip to content'
 	},
 	theme: {
