@@ -8,7 +8,7 @@ export const education: EducationItem[] = [
 		institution: "Ministero dell'Istruzione e del Merito",
 		location: 'Genova',
 		url: 'https://www.mim.gov.it/',
-		note: 'Immissione in ruolo presso IC Voltri 1 (A.S. 2025/26 e 2026/27).'
+		note: 'Incarico presso IC Voltri 1 (A.S. 2025/26 e 2026/27).'
 	},
 	{
 		id: 'edu-a30-paganini',

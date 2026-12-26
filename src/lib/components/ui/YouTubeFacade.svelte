@@ -1,5 +1,7 @@
 <script lang="ts">
 	import type { YouTubeVideo } from '$lib/types/content';
+	import type { UiStrings } from '$lib/types/i18n';
+	import { itUi } from '$lib/i18n/it/ui';
 	import {
 		getYouTubeEmbedUrl,
 		getYouTubeThumbnailUrl,
@@ -8,9 +10,10 @@
 
 	type Props = {
 		video: YouTubeVideo;
+		ui?: UiStrings;
 	};
 
-	let { video }: Props = $props();
+	let { video, ui = itUi }: Props = $props();
 	let playing = $state(false);
 </script>
 
@@ -29,7 +32,7 @@
 				type="button"
 				class="yt-trigger"
 				onclick={() => (playing = true)}
-				aria-label="Riproduci video YouTube: {video.title}"
+				aria-label="{ui.media.playYouTubePrefix} {video.title}"
 			>
 				<img
 					src={getYouTubeThumbnailUrl(video.id)}

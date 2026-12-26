@@ -1,19 +1,23 @@
 <script lang="ts">
 	import type { MusicProject, YouTubeVideo } from '$lib/types/content';
+	import type { UiStrings } from '$lib/types/i18n';
+	import type { SectionPhotoAsset } from '$lib/data/live-photos';
+	import { itUi } from '$lib/i18n/it/ui';
 	import SectionHeading from '$lib/components/ui/SectionHeading.svelte';
 	import SectionPhoto from '$lib/components/ui/SectionPhoto.svelte';
 	import Accordion from '$lib/components/ui/Accordion.svelte';
 	import LocalVideoPlayer from '$lib/components/ui/LocalVideoPlayer.svelte';
 	import YouTubeFacade from '$lib/components/ui/YouTubeFacade.svelte';
 	import Lightbox, { type LightboxImage } from '$lib/components/ui/Lightbox.svelte';
-	import { sectionPhotos } from '$lib/data/live-photos';
 
 	type Props = {
 		projects: MusicProject[];
 		youtubeVideos: YouTubeVideo[];
+		photo: SectionPhotoAsset;
+		ui?: UiStrings;
 	};
 
-	let { projects, youtubeVideos }: Props = $props();
+	let { projects, youtubeVideos, photo, ui = itUi }: Props = $props();
 	let openId = $state<string | null>(null);
 	let activeLightboxItem = $state<LightboxImage | null>(null);
 
@@ -41,15 +45,16 @@
 	<SectionHeading
 		id="progetti"
 		index="04"
-		title="Progetti Musicali"
-		meta="{projects.length} progetti"
+		title={ui.projects.title}
+		meta="{projects.length} {ui.projects.countSuffix}"
 	/>
 
 	<SectionPhoto
-		src={sectionPhotos.progetti.src}
-		alt={sectionPhotos.progetti.alt}
-		label="Progetti Musicali"
+		src={photo.src}
+		alt={photo.alt}
+		label={ui.projects.photoLabel}
 		objectPosition="center 5%"
+		{ui}
 	/>
 
 	<ul class="proj-list dim-list">
@@ -87,7 +92,7 @@
 
 								{#if project.lineup?.length}
 									<div class="proj-block">
-										<div class="block-label caps muted">Formazione</div>
+										<div class="block-label caps muted">{ui.projects.lineupLabel}</div>
 										<ul class="lineup-list">
 											{#each project.lineup as member}
 												<li>- {member}</li>
@@ -98,7 +103,7 @@
 
 								{#if project.discography?.length}
 									<div class="proj-block">
-										<div class="block-label caps muted">Discografia</div>
+										<div class="block-label caps muted">{ui.projects.discographyLabel}</div>
 										<ul class="disc-list tnum">
 											{#each project.discography as release (`${release.year}-${release.title}`)}
 												<li>
@@ -135,7 +140,7 @@
 										type="button"
 										class="proj-img-btn"
 										onclick={() => openProjectImage(project)}
-										aria-label="Apri immagine: {project.title}"
+										aria-label="{ui.projects.openImageAria} {project.title}"
 									>
 										<img
 											src={project.image.src}
@@ -155,11 +160,11 @@
 						{#if project.localVideos?.length}
 							<div class="proj-block">
 								<div class="block-label caps muted">
-									Video integrali (archivio locale, Primocanale 2020)
+									{ui.projects.localVideosLabel}
 								</div>
 								<div class="video-grid">
 									{#each project.localVideos as lv (lv.id)}
-										<LocalVideoPlayer video={lv} />
+										<LocalVideoPlayer video={lv} {ui} />
 									{/each}
 								</div>
 							</div>
@@ -167,10 +172,10 @@
 
 						{#if linkedYt.length}
 							<div class="proj-block">
-								<div class="block-label caps muted">Video collegati (YouTube)</div>
+								<div class="block-label caps muted">{ui.projects.linkedYouTubeLabel}</div>
 								<div class="video-grid">
 									{#each linkedYt as yv (yv.id)}
-										<YouTubeFacade video={yv} />
+										<YouTubeFacade video={yv} {ui} />
 									{/each}
 								</div>
 							</div>
@@ -184,7 +189,7 @@
 	<div class="yt-archive">
 		<div class="yt-archive-head">
 			<h3 class="sub-title caps">
-				Canale YouTube <span class="accent">@EmanueleValente</span>
+				{ui.projects.youtubeChannelHeading} <span class="accent">@EmanueleValente</span>
 			</h3>
 			<a
 				class="link-inline yt-channel-link"
@@ -192,18 +197,19 @@
 				target="_blank"
 				rel="noopener noreferrer"
 			>
-				Apri canale ({youtubeVideos.length} video) ↗
+				{ui.projects.openChannelPrefix} ({youtubeVideos.length} {ui.projects.videoCountSuffix}) ↗
 			</a>
 		</div>
 		<div class="video-grid">
 			{#each youtubeVideos as video (video.id)}
-				<YouTubeFacade {video} />
+				<YouTubeFacade {video} {ui} />
 			{/each}
 		</div>
 	</div>
 	<Lightbox
 		items={activeLightboxItem ? [activeLightboxItem] : []}
 		activeIndex={activeLightboxItem ? 0 : null}
+		{ui}
 		onClose={() => (activeLightboxItem = null)}
 	/>
 </section>

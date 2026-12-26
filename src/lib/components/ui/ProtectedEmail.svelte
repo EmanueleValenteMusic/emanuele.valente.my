@@ -1,6 +1,14 @@
 <script lang="ts">
 	import { copyToClipboard } from '$lib/logic/clipboard';
 	import { decodeEmail, getMaskedEmailLabel, openMailClient } from '$lib/logic/email';
+	import type { UiStrings } from '$lib/types/i18n';
+	import { itUi } from '$lib/i18n/it/ui';
+
+	type Props = {
+		ui?: UiStrings;
+	};
+
+	let { ui = itUi }: Props = $props();
 
 	let revealed = $state(false);
 	let copied = $state(false);
@@ -44,12 +52,16 @@
 	</div>
 	<div class="email-actions">
 		{#if !revealed}
-			<button type="button" class="ev-btn ev-btn--inv" onclick={reveal}> Mostra </button>
+			<button type="button" class="ev-btn ev-btn--inv" onclick={reveal}>
+				{ui.contacts.showEmail}
+			</button>
 		{/if}
 		<button type="button" class="ev-btn" onclick={handleCopy}>
-			{copied ? 'Copiato ✓' : 'Copia'}
+			{copied ? ui.contacts.copiedEmail : ui.contacts.copyEmail}
 		</button>
-		<button type="button" class="ev-btn ev-btn--ghost" onclick={handleOpen}> Scrivi ↗ </button>
+		<button type="button" class="ev-btn ev-btn--ghost" onclick={handleOpen}>
+			{ui.contacts.writeEmail}
+		</button>
 	</div>
 </div>
 

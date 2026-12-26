@@ -1,18 +1,21 @@
 <script lang="ts">
 	import type { LocalVideo } from '$lib/types/content';
+	import type { UiStrings } from '$lib/types/i18n';
+	import { itUi } from '$lib/i18n/it/ui';
 
 	type Props = {
 		video: LocalVideo;
+		ui?: UiStrings;
 	};
 
-	let { video }: Props = $props();
+	let { video, ui = itUi }: Props = $props();
 </script>
 
 <article class="lv-card">
 	<div class="lv-frame">
 		<video controls preload="none" poster={video.poster} playsinline>
 			<source src={video.src} type="video/mp4" />
-			Il tuo browser non supporta la riproduzione video HTML5.
+			{ui.media.videoUnsupported}
 		</video>
 	</div>
 	<div class="lv-meta">

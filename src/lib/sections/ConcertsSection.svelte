@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import type { ConcertItem } from '$lib/types/content';
+	import type { UiStrings } from '$lib/types/i18n';
+	import { itUi } from '$lib/i18n/it/ui';
 	import { concertLivePhotos } from '$lib/data/live-photos';
 	import { shuffleArray } from '$lib/logic/shuffle';
 	import {
@@ -15,9 +17,10 @@
 
 	type Props = {
 		concerts: ConcertItem[];
+		ui?: UiStrings;
 	};
 
-	let { concerts }: Props = $props();
+	let { concerts, ui = itUi }: Props = $props();
 
 	const INITIAL_PHOTOS = 6;
 	let orderedPhotos = $state(concertLivePhotos);
@@ -32,17 +35,17 @@
 		showAllPhotos ? orderedPhotos : orderedPhotos.slice(0, INITIAL_PHOTOS)
 	);
 	let lightboxItems = $derived<LightboxImage[]>(
-		orderedPhotos.map((p) => ({ src: p.src, alt: p.alt, label: 'Concerti' }))
+		orderedPhotos.map((p) => ({ src: p.src, alt: p.alt, label: ui.concerts.photoLabel }))
 	);
 
-	const filterOptions: { value: ConcertFilter; label: string }[] = [
-		{ value: 'all', label: 'Tutti' },
-		{ value: 'jazz', label: 'Jazz' },
-		{ value: 'bluegrass', label: 'Bluegrass' },
-		{ value: 'orchestra', label: 'Orchestra' },
-		{ value: 'festival', label: 'Festival' },
-		{ value: 'theatre', label: 'Teatro' }
-	];
+	let filterOptions = $derived<{ value: ConcertFilter; label: string }[]>([
+		{ value: 'all', label: ui.concerts.categories.all },
+		{ value: 'jazz', label: ui.concerts.categories.jazz },
+		{ value: 'bluegrass', label: ui.concerts.categories.bluegrass },
+		{ value: 'orchestra', label: ui.concerts.categories.orchestra },
+		{ value: 'festival', label: ui.concerts.categories.festival },
+		{ value: 'theatre', label: ui.concerts.categories.theatre }
+	]);
 
 	let activeCategory = $state<ConcertFilter>('all');
 	let searchQuery = $state('');
@@ -79,8 +82,10 @@
 	<SectionHeading
 		id="concerti"
 		index="05"
-		title="Concerti"
-		meta="{filtered.length} / {concerts.length} date"
+		title={ui.concerts.title}
+		meta="{filtered.length} / {concerts.length} {filtered.length === 1
+			? ui.concerts.datesCountSingular
+			: ui.concerts.datesCountPlural}"
 	/>
 
 	<div class="live-gallery">
@@ -90,7 +95,7 @@
 					type="button"
 					class="live-card"
 					onclick={() => (activePhotoIndex = i)}
-					aria-label="Apri foto live {String(i + 1).padStart(2, '0')}"
+					aria-label="{ui.concerts.openLivePhotoAria} {String(i + 1).padStart(2, '0')}"
 				>
 					<img
 						src={photo.thumbSrc}
@@ -111,15 +116,15 @@
 					onclick={() => (showAllPhotos = !showAllPhotos)}
 				>
 					{showAllPhotos
-						? '- Riduci foto'
-						: `+ Tutte le foto live (${concertLivePhotos.length})`}
+						? ui.concerts.collapsePhotos
+						: `${ui.concerts.showAllPhotosPrefix} (${concertLivePhotos.length})`}
 				</button>
 			</div>
 		{/if}
 	</div>
 
 	<div class="controls">
-		<div class="filter-tabs" role="tablist" aria-label="Filtra concerti per categoria">
+		<div class="filter-tabs" role="tablist" aria-label={ui.concerts.filterAriaLabel}>
 			{#each filterOptions as opt (opt.value)}
 				<button
 					type="button"
@@ -137,20 +142,20 @@
 			<input
 				type="search"
 				class="search-input"
-				placeholder="Cerca luogo, città, artista..."
-				aria-label="Cerca tra i concerti"
+				placeholder={ui.concerts.searchPlaceholder}
+				aria-label={ui.concerts.searchAriaLabel}
 				bind:value={searchQuery}
 			/>
 			{#if !isFiltering}
 				<button type="button" class="ev-btn ev-btn--ghost" onclick={toggleAll}>
-					{allExpanded ? 'Comprimi' : 'Espandi tutti'}
+					{allExpanded ? ui.concerts.collapseAll : ui.concerts.expandAll}
 				</button>
 			{/if}
 		</div>
 	</div>
 
 	{#if groups.length === 0}
-		<p class="empty muted">Nessun concerto trovato per questa ricerca.</p>
+		<p class="empty muted">{ui.concerts.empty}</p>
 	{:else}
 		<div class="year-groups">
 			{#each groups as group (group.year)}
@@ -165,7 +170,8 @@
 					>
 						<span class="year-label">{group.year}</span>
 						<span class="year-count muted">
-							{group.items.length} {group.items.length === 1 ? 'data' : 'date'}
+							{group.items.length}
+							{group.items.length === 1 ? ui.concerts.dateSingular : ui.concerts.datePlural}
 						</span>
 						<span class="year-toggle muted" aria-hidden="true">{open ? '[−]' : '[+]'}</span>
 					</button>
@@ -190,10 +196,10 @@
 											{:else}
 												{c.title}
 											{/if}
-											<span class="c-cat caps muted">· {c.category}</span>
+											<span class="c-cat caps muted">· {ui.concerts.categories[c.category]}</span>
 										</div>
 										{#if c.withArtists}
-											<div class="c-sub muted">con {c.withArtists}</div>
+											<div class="c-sub muted">{ui.concerts.withPrefix} {c.withArtists}</div>
 										{/if}
 									</div>
 									<div class="c-place muted">
@@ -211,6 +217,7 @@
 	<Lightbox
 		items={lightboxItems}
 		activeIndex={activePhotoIndex}
+		{ui}
 		onClose={() => (activePhotoIndex = null)}
 		onSelect={(idx) => (activePhotoIndex = idx)}
 	/>

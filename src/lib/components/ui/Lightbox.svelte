@@ -8,14 +8,18 @@
 </script>
 
 <script lang="ts">
+	import type { UiStrings } from '$lib/types/i18n';
+	import { itUi } from '$lib/i18n/it/ui';
+
 	type Props = {
 		items: LightboxImage[];
 		activeIndex: number | null;
+		ui?: UiStrings;
 		onClose: () => void;
 		onSelect?: (index: number) => void;
 	};
 
-	let { items, activeIndex, onClose, onSelect }: Props = $props();
+	let { items, activeIndex, ui = itUi, onClose, onSelect }: Props = $props();
 
 	let current = $derived(activeIndex !== null ? (items[activeIndex] ?? null) : null);
 	let hasMultiple = $derived(items.length > 1);
@@ -64,19 +68,19 @@
 		class="lightbox"
 		role="dialog"
 		aria-modal="true"
-		aria-label={current.label ? `Immagine: ${current.label}` : 'Anteprima immagine'}
+		aria-label={current.label ? `${ui.lightbox.imageLabelPrefix} ${current.label}` : ui.lightbox.dialogFallback}
 	>
 		<button
 			type="button"
 			class="lightbox-backdrop"
-			aria-label="Chiudi anteprima"
+			aria-label={ui.lightbox.closePreview}
 			onclick={onClose}
 		></button>
 		<div class="lightbox-inner">
 			<div class="lightbox-top caps tnum">
 				<span>{current.label ?? ''}</span>
 				<button bind:this={closeBtn} type="button" class="lb-btn" onclick={onClose}>
-					[ × CHIUDI ]
+					{ui.lightbox.closeButton}
 				</button>
 			</div>
 
@@ -92,13 +96,13 @@
 				</div>
 				{#if hasMultiple}
 					<div class="lb-nav tnum">
-						<button type="button" class="lb-btn" onclick={prev} aria-label="Foto precedente">
+						<button type="button" class="lb-btn" onclick={prev} aria-label={ui.lightbox.prevPhoto}>
 							[ ← ]
 						</button>
 						<span>
 							{String(activeIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
 						</span>
-						<button type="button" class="lb-btn" onclick={next} aria-label="Foto successiva">
+						<button type="button" class="lb-btn" onclick={next} aria-label={ui.lightbox.nextPhoto}>
 							[ → ]
 						</button>
 					</div>

@@ -6,11 +6,11 @@ export const teachingRoles: TeachingRole[] = [
 		id: 'teach-voltri1',
 		category: 'public-school',
 		period: '2025-2027',
-		role: 'Docente di Musica di ruolo (A-30)',
+		role: 'Docente di Musica (A-30)',
 		institution: 'IC Voltri 1',
 		location: 'Genova',
 		url: 'https://icvoltri1.edu.it/',
-		badge: 'Di ruolo · PNRR2 2025',
+		badge: 'PNRR2 2025',
 		status: 'active',
 		note: 'A.S. 2025/26 e 2026/27 a seguito della vincita del Concorso 2025 PNRR2.'
 	},

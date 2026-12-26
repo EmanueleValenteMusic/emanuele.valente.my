@@ -1,32 +1,37 @@
 <script lang="ts">
 	import type { ContactLink, Profile } from '$lib/types/content';
+	import type { UiStrings } from '$lib/types/i18n';
+	import type { SectionPhotoAsset } from '$lib/data/live-photos';
+	import { itUi } from '$lib/i18n/it/ui';
 	import SectionHeading from '$lib/components/ui/SectionHeading.svelte';
 	import SectionPhoto from '$lib/components/ui/SectionPhoto.svelte';
 	import ProtectedEmail from '$lib/components/ui/ProtectedEmail.svelte';
-	import { sectionPhotos } from '$lib/data/live-photos';
 
 	type Props = {
 		profile: Profile;
 		links: ContactLink[];
+		photo: SectionPhotoAsset;
+		ui?: UiStrings;
 	};
 
-	let { profile, links }: Props = $props();
+	let { profile, links, photo, ui = itUi }: Props = $props();
 </script>
 
 <section id="contatti" class="ev-section" aria-labelledby="heading-contatti">
-	<SectionHeading id="contatti" index="08" title="Contatti" meta={profile.location} />
+	<SectionHeading id="contatti" index="08" title={ui.contacts.title} meta={profile.location} />
 
 	<SectionPhoto
-		src={sectionPhotos.contatti.src}
-		alt={sectionPhotos.contatti.alt}
-		label="Contatti"
+		src={photo.src}
+		alt={photo.alt}
+		label={ui.contacts.photoLabel}
 		objectPosition="center 0%"
+		{ui}
 	/>
 
 	<div class="contacts-grid">
 		<div class="contact-card">
-			<div class="block-label caps muted">Email</div>
-			<ProtectedEmail />
+			<div class="block-label caps muted">{ui.contacts.emailHeading}</div>
+			<ProtectedEmail {ui} />
 		</div>
 
 		<ul class="links-list dim-list">

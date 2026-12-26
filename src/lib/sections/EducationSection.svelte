@@ -1,29 +1,34 @@
 <script lang="ts">
 	import type { EducationItem, WorkshopItem } from '$lib/types/content';
+	import type { UiStrings } from '$lib/types/i18n';
+	import type { SectionPhotoAsset } from '$lib/data/live-photos';
+	import { itUi } from '$lib/i18n/it/ui';
 	import SectionHeading from '$lib/components/ui/SectionHeading.svelte';
 	import SectionPhoto from '$lib/components/ui/SectionPhoto.svelte';
-	import { sectionPhotos } from '$lib/data/live-photos';
 
 	type Props = {
 		education: EducationItem[];
 		workshops: WorkshopItem[];
+		photo: SectionPhotoAsset;
+		ui?: UiStrings;
 	};
 
-	let { education, workshops }: Props = $props();
+	let { education, workshops, photo, ui = itUi }: Props = $props();
 </script>
 
 <section id="formazione" class="ev-section" aria-labelledby="heading-formazione">
-	<SectionHeading id="formazione" index="02" title="Formazione" meta="2009-2025" />
+	<SectionHeading id="formazione" index="02" title={ui.education.title} meta="2009-2025" />
 
 	<SectionPhoto
-		src={sectionPhotos.formazione.src}
-		alt={sectionPhotos.formazione.alt}
-		label="Formazione"
+		src={photo.src}
+		alt={photo.alt}
+		label={ui.education.photoLabel}
 		objectPosition="center 25%"
+		{ui}
 	/>
 
 	<div class="sub-block">
-		<h3 class="sub-title caps muted">Titoli &amp; Studi Accademici</h3>
+		<h3 class="sub-title caps muted">{ui.education.degreesHeading}</h3>
 		<ul class="edu-list dim-list">
 			{#each education as item (item.id)}
 				<li class="edu-row dim-row">
@@ -53,7 +58,7 @@
 	</div>
 
 	<div class="sub-block">
-		<h3 class="sub-title caps muted">Workshop &amp; Masterclass</h3>
+		<h3 class="sub-title caps muted">{ui.education.workshopsHeading}</h3>
 		<ul class="edu-list dim-list">
 			{#each workshops as ws (ws.id)}
 				<li class="edu-row dim-row">

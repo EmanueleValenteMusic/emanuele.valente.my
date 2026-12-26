@@ -1,17 +1,20 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import type { PhotoItem } from '$lib/types/content';
+	import type { UiStrings } from '$lib/types/i18n';
+	import { itUi } from '$lib/i18n/it/ui';
 	import { shuffleArray } from '$lib/logic/shuffle';
 	import SectionHeading from '$lib/components/ui/SectionHeading.svelte';
 	import Lightbox, { type LightboxImage } from '$lib/components/ui/Lightbox.svelte';
 
 	type Props = {
 		photos: PhotoItem[];
+		ui?: UiStrings;
 	};
 
 	const PAGE_SIZE = 9;
 
-	let { photos }: Props = $props();
+	let { photos, ui = itUi }: Props = $props();
 	let shuffledPhotos = $state<PhotoItem[] | null>(null);
 	let orderedPhotos = $derived(shuffledPhotos ?? photos);
 	let activeSeries = $state<string>('all');
@@ -37,7 +40,11 @@
 	);
 
 	let lightboxItems = $derived<LightboxImage[]>(
-		filteredPhotos.map((p) => ({ src: p.src, alt: p.alt, label: p.series }))
+		filteredPhotos.map((p) => ({
+			src: p.src,
+			alt: p.alt,
+			label: ui.photography.seriesLabels[p.series] ?? p.series
+		}))
 	);
 
 	let displayedPhotos = $derived(filteredPhotos.slice(0, visibleCount));
@@ -54,11 +61,11 @@
 	<SectionHeading
 		id="fotografia"
 		index="07"
-		title="Fotografia"
-		meta="{filteredPhotos.length} / {photos.length} scatti"
+		title={ui.photography.title}
+		meta="{filteredPhotos.length} / {photos.length} {ui.photography.shotsSuffix}"
 	/>
 
-	<div class="photo-filters" role="tablist" aria-label="Filtra fotografie per tipologia">
+	<div class="photo-filters" role="tablist" aria-label={ui.photography.filterAriaLabel}>
 		<button
 			type="button"
 			role="tab"
@@ -66,7 +73,7 @@
 			aria-selected={activeSeries === 'all'}
 			onclick={() => selectSeries('all')}
 		>
-			Tutte ({photos.length})
+			{ui.photography.allTab} ({photos.length})
 		</button>
 		{#each seriesList as s (s.name)}
 			<button
@@ -76,7 +83,7 @@
 				aria-selected={activeSeries === s.name}
 				onclick={() => selectSeries(s.name)}
 			>
-				{s.name} ({s.count})
+				{ui.photography.seriesLabels[s.name] ?? s.name} ({s.count})
 			</button>
 		{/each}
 	</div>
@@ -87,7 +94,7 @@
 				type="button"
 				class="photo-card"
 				onclick={() => (activeIndex = i)}
-				aria-label="Apri fotografia {String(i + 1).padStart(2, '0')}"
+				aria-label="{ui.photography.openPhotoAria} {String(i + 1).padStart(2, '0')}"
 			>
 				<div class="photo-frame">
 					<img
@@ -111,14 +118,14 @@
 				class="ev-btn ev-btn--inv"
 				onclick={() => (visibleCount += PAGE_SIZE)}
 			>
-				+ Carica altre {Math.min(PAGE_SIZE, remainingCount)}
+				{ui.photography.loadMorePrefix} {Math.min(PAGE_SIZE, remainingCount)}
 			</button>
 			<button
 				type="button"
 				class="ev-btn ev-btn--ghost"
 				onclick={() => (visibleCount = filteredPhotos.length)}
 			>
-				Mostra tutte ({filteredPhotos.length})
+				{ui.photography.showAllPrefix} ({filteredPhotos.length})
 			</button>
 		</div>
 	{/if}
@@ -126,6 +133,7 @@
 	<Lightbox
 		items={lightboxItems}
 		{activeIndex}
+		{ui}
 		onClose={() => (activeIndex = null)}
 		onSelect={(idx) => (activeIndex = idx)}
 	/>

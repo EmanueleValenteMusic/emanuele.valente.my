@@ -1,14 +1,17 @@
 <script lang="ts">
 	import type { SoftwareProject } from '$lib/types/content';
+	import type { UiStrings } from '$lib/types/i18n';
+	import { itUi } from '$lib/i18n/it/ui';
 	import SectionHeading from '$lib/components/ui/SectionHeading.svelte';
 	import Tag from '$lib/components/ui/Tag.svelte';
 	import Lightbox, { type LightboxImage } from '$lib/components/ui/Lightbox.svelte';
 
 	type Props = {
 		projects: SoftwareProject[];
+		ui?: UiStrings;
 	};
 
-	let { projects }: Props = $props();
+	let { projects, ui = itUi }: Props = $props();
 	let activeLightboxItem = $state<LightboxImage | null>(null);
 
 	function openScreenshot(repo: SoftwareProject) {
@@ -24,14 +27,11 @@
 	<SectionHeading
 		id="software"
 		index="06"
-		title="Software"
+		title={ui.software.title}
 		meta="github.com/EmanueleValenteMusic"
 	/>
 
-	<p class="sw-intro muted">
-		Applicazioni web open source pensate per la didattica musicale, eseguibili direttamente nel
-		browser e pubblicate su GitHub Pages.
-	</p>
+	<p class="sw-intro muted">{ui.software.intro}</p>
 
 	<ul class="sw-list dim-list">
 		{#each projects as repo, i (repo.id)}
@@ -55,11 +55,11 @@
 						<div class="sw-links">
 							{#if repo.demoUrl}
 								<a class="link-inline" href={repo.demoUrl} target="_blank" rel="noopener noreferrer">
-									Apri app ↗
+									{ui.software.openApp}
 								</a>
 							{/if}
 							<a class="link-inline" href={repo.repoUrl} target="_blank" rel="noopener noreferrer">
-								Codice sorgente ↗
+								{ui.software.sourceCode}
 							</a>
 						</div>
 					</div>
@@ -68,7 +68,7 @@
 						type="button"
 						class="sw-shot"
 						onclick={() => openScreenshot(repo)}
-						aria-label="Ingrandisci screenshot di {repo.name}"
+						aria-label="{ui.software.enlargeScreenshotAria} {repo.name}"
 					>
 						<img
 							src={repo.screenshot.src}
@@ -84,6 +84,7 @@
 	<Lightbox
 		items={activeLightboxItem ? [activeLightboxItem] : []}
 		activeIndex={activeLightboxItem ? 0 : null}
+		{ui}
 		onClose={() => (activeLightboxItem = null)}
 	/>
 </section>

@@ -1,15 +1,19 @@
 <script lang="ts">
 	import type { TeachingRole } from '$lib/types/content';
+	import type { UiStrings } from '$lib/types/i18n';
+	import type { SectionPhotoAsset } from '$lib/data/live-photos';
+	import { itUi } from '$lib/i18n/it/ui';
 	import SectionHeading from '$lib/components/ui/SectionHeading.svelte';
 	import SectionPhoto from '$lib/components/ui/SectionPhoto.svelte';
 	import Tag from '$lib/components/ui/Tag.svelte';
-	import { sectionPhotos } from '$lib/data/live-photos';
 
 	type Props = {
 		roles: TeachingRole[];
+		photo: SectionPhotoAsset;
+		ui?: UiStrings;
 	};
 
-	let { roles }: Props = $props();
+	let { roles, photo, ui = itUi }: Props = $props();
 
 	let publicSchools = $derived(roles.filter((r) => r.category === 'public-school'));
 	let musicSchools = $derived(roles.filter((r) => r.category === 'music-school'));
@@ -17,17 +21,18 @@
 </script>
 
 <section id="didattica" class="ev-section" aria-labelledby="heading-didattica">
-	<SectionHeading id="didattica" index="03" title="Didattica" meta="2010-2027" />
+	<SectionHeading id="didattica" index="03" title={ui.teaching.title} meta="2010-2027" />
 
 	<SectionPhoto
-		src={sectionPhotos.didattica.src}
-		alt={sectionPhotos.didattica.alt}
-		label="Didattica"
+		src={photo.src}
+		alt={photo.alt}
+		label={ui.teaching.photoLabel}
 		objectPosition="center 0%"
+		{ui}
 	/>
 
 	<div class="sub-block">
-		<h3 class="sub-title caps muted">Scuola Pubblica &amp; Paritaria</h3>
+		<h3 class="sub-title caps muted">{ui.teaching.publicHeading}</h3>
 		<ul class="teach-list dim-list">
 			{#each publicSchools as role (role.id)}
 				<li class="teach-row dim-row">
@@ -58,7 +63,7 @@
 	</div>
 
 	<div class="sub-block">
-		<h3 class="sub-title caps muted">Scuole di Musica &amp; Associazioni</h3>
+		<h3 class="sub-title caps muted">{ui.teaching.musicSchoolsHeading}</h3>
 		<ul class="teach-list dim-list">
 			{#each musicSchools as role (role.id)}
 				<li class="teach-row dim-row">
@@ -93,7 +98,7 @@
 	</div>
 
 	<div class="sub-block">
-		<h3 class="sub-title caps muted">Insegnamento Privato</h3>
+		<h3 class="sub-title caps muted">{ui.teaching.privateHeading}</h3>
 		{#each privateLessons as role (role.id)}
 			<div class="private-box">
 				<div class="private-head">

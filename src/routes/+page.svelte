@@ -1,18 +1,13 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { profile } from '$lib/data/profile';
-	import { bio } from '$lib/data/bio';
-	import { education, workshops } from '$lib/data/education';
-	import { teachingRoles } from '$lib/data/teaching';
-	import { projects } from '$lib/data/projects';
 	import { youtubeVideos } from '$lib/data/youtube';
 	import { concerts } from '$lib/data/concerts';
-	import { softwareProjects } from '$lib/data/software';
 	import { photos } from '$lib/data/photography';
-	import { contactLinks } from '$lib/data/contacts';
-	import { sections } from '$lib/data/sections';
+	import { sections as baseSections } from '$lib/data/sections';
+	import { getLocaleBundle } from '$lib/i18n';
 
 	import { createThemeController } from '$lib/logic/theme.svelte';
+	import { createLocaleController } from '$lib/logic/locale.svelte';
 	import { createGateController } from '$lib/logic/gate.svelte';
 	import { createScrollSpy } from '$lib/logic/scrollspy.svelte';
 	import { createClock } from '$lib/logic/clock.svelte';
@@ -32,31 +27,36 @@
 	import ContactsSection from '$lib/sections/ContactsSection.svelte';
 
 	const themeCtrl = createThemeController();
+	const localeCtrl = createLocaleController();
 	const gateCtrl = createGateController();
-	const scrollSpy = createScrollSpy(sections.map((s) => s.id));
-	const clock = createClock(profile.timezone);
+	const scrollSpy = createScrollSpy(baseSections.map((s) => s.id));
+	let bundle = $derived(getLocaleBundle(localeCtrl.current));
+	const clock = createClock('Europe/Rome');
 
-	const jsonLd = JSON.stringify({
-		'@context': 'https://schema.org',
-		'@type': 'Person',
-		name: profile.fullName,
-		alternateName: profile.handle,
-		jobTitle: profile.roles.join(', '),
-		url: `https://${profile.domain}/`,
-		image: `https://${profile.domain}/${profile.portraitSrc.replace(/^\.?\//, '')}`,
-		address: {
-			'@type': 'PostalAddress',
-			addressLocality: 'Genova',
-			addressCountry: 'IT'
-		},
-		alumniOf: [
-			{ '@type': 'CollegeOrUniversity', name: 'Conservatorio Niccolò Paganini di Genova' },
-			{ '@type': 'CollegeOrUniversity', name: 'Conservatorio Lorenzo Perosi di Campobasso' }
-		],
-		sameAs: contactLinks.filter((l) => l.kind !== 'document').map((l) => l.href)
-	});
+	let jsonLd = $derived(
+		JSON.stringify({
+			'@context': 'https://schema.org',
+			'@type': 'Person',
+			name: bundle.profile.fullName,
+			alternateName: bundle.profile.handle,
+			jobTitle: bundle.profile.roles.join(', '),
+			url: `https://${bundle.profile.domain}/`,
+			image: `https://${bundle.profile.domain}/${bundle.profile.portraitSrc.replace(/^\.?\//, '')}`,
+			address: {
+				'@type': 'PostalAddress',
+				addressLocality: 'Genova',
+				addressCountry: 'IT'
+			},
+			alumniOf: [
+				{ '@type': 'CollegeOrUniversity', name: 'Conservatorio Niccolò Paganini di Genova' },
+				{ '@type': 'CollegeOrUniversity', name: 'Conservatorio Lorenzo Perosi di Campobasso' }
+			],
+			sameAs: bundle.contactLinks.filter((l) => l.kind !== 'document').map((l) => l.href)
+		})
+	);
 
 	onMount(() => {
+		localeCtrl.syncDocumentLang();
 		const targetSection = gateCtrl.initFromLocation();
 		const stopThemeSync = themeCtrl.syncWithSystem();
 		const stopSpy = scrollSpy.observe();
@@ -78,66 +78,92 @@
 </script>
 
 <svelte:head>
-	<title>{profile.fullName} - Contrabbassista, Bassista e Docente</title>
-	<meta
-		name="description"
-		content="Portfolio e curriculum di Emanuele Valente: contrabbassista, bassista jazz e bluegrass, docente di musica a Genova, The Truffle Valley Boys e software didattico."
-	/>
-	<link rel="canonical" href="https://{profile.domain}/" />
+	<title>{bundle.ui.meta.title}</title>
+	<meta name="description" content={bundle.ui.meta.description} />
+	<link rel="canonical" href="https://{bundle.profile.domain}/" />
 	<meta property="og:type" content="profile" />
-	<meta property="og:title" content="{profile.fullName} - Contrabbassista, Bassista e Docente" />
-	<meta property="og:description" content={profile.tagline} />
-	<meta property="og:url" content="https://{profile.domain}/" />
-	<meta property="og:image" content="https://{profile.domain}/og-image.jpg" />
+	<meta property="og:title" content={bundle.ui.meta.title} />
+	<meta property="og:description" content={bundle.profile.tagline} />
+	<meta property="og:url" content="https://{bundle.profile.domain}/" />
+	<meta property="og:image" content="https://{bundle.profile.domain}/og-image.jpg" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content="{profile.fullName} - Contrabbassista, Bassista e Docente" />
-	<meta name="twitter:description" content={profile.tagline} />
-	<meta name="twitter:image" content="https://{profile.domain}/og-image.jpg" />
+	<meta name="twitter:title" content={bundle.ui.meta.title} />
+	<meta name="twitter:description" content={bundle.profile.tagline} />
+	<meta name="twitter:image" content="https://{bundle.profile.domain}/og-image.jpg" />
 	{@html `<script type="application/ld+json">${jsonLd}<\/script>`}
 </svelte:head>
 
-<a class="skip-link" href="#biografia">Salta al contenuto</a>
+<a class="skip-link" href="#biografia">{bundle.ui.meta.skipToContent}</a>
 
 <EntryGate
-	{profile}
+	profile={bundle.profile}
 	isOpen={gateCtrl.isOpen}
 	timeText={clock.timeText}
 	theme={themeCtrl.current}
+	ui={bundle.ui}
 	onEnter={gateCtrl.enter}
 	onToggleTheme={themeCtrl.toggle}
+	onToggleLocale={localeCtrl.toggle}
 />
 
 <div class="site-shell" inert={gateCtrl.isOpen} aria-hidden={gateCtrl.isOpen}>
 	<SideNav
-		{sections}
+		sections={bundle.sections}
 		activeId={scrollSpy.activeId}
+		ui={bundle.ui}
 		onSelect={(id) => scrollSpy.setActive(id)}
 	/>
 
 	<main class="main-column">
 		<header class="page-intro">
-			<div class="intro-name caps">{profile.fullName}</div>
-			<div class="intro-sub muted">{profile.roles.join(' · ')} ({profile.location})</div>
+			<div class="intro-name caps">
+				<span>{bundle.profile.fullName}</span>
+				<span class="intro-kanji muted" lang="ja" aria-hidden="true">音楽</span>
+			</div>
+			<div class="intro-sub muted">
+				{bundle.profile.roles.join(' · ')} ({bundle.profile.location})
+			</div>
 		</header>
 
-		<BioSection content={bio} />
-		<EducationSection {education} {workshops} />
-		<TeachingSection roles={teachingRoles} />
-		<ProjectsSection {projects} {youtubeVideos} />
-		<ConcertsSection {concerts} />
-		<SoftwareSection projects={softwareProjects} />
-		<PhotographySection {photos} />
-		<ContactsSection {profile} links={contactLinks} />
+		<BioSection content={bundle.bio} photo={bundle.sectionPhotos.biografia} ui={bundle.ui} />
+		<EducationSection
+			education={bundle.education}
+			workshops={bundle.workshops}
+			photo={bundle.sectionPhotos.formazione}
+			ui={bundle.ui}
+		/>
+		<TeachingSection
+			roles={bundle.teachingRoles}
+			photo={bundle.sectionPhotos.didattica}
+			ui={bundle.ui}
+		/>
+		<ProjectsSection
+			projects={bundle.projects}
+			{youtubeVideos}
+			photo={bundle.sectionPhotos.progetti}
+			ui={bundle.ui}
+		/>
+		<ConcertsSection {concerts} ui={bundle.ui} />
+		<SoftwareSection projects={bundle.softwareProjects} ui={bundle.ui} />
+		<PhotographySection {photos} ui={bundle.ui} />
+		<ContactsSection
+			profile={bundle.profile}
+			links={bundle.contactLinks}
+			photo={bundle.sectionPhotos.contatti}
+			ui={bundle.ui}
+		/>
 
-		<Footer {profile} />
+		<Footer profile={bundle.profile} ui={bundle.ui} />
 	</main>
 
 	{#if !gateCtrl.isOpen}
 		<FloatingBar
-			{sections}
+			sections={bundle.sections}
 			activeId={scrollSpy.activeId}
 			theme={themeCtrl.current}
+			ui={bundle.ui}
 			onToggleTheme={themeCtrl.toggle}
+			onToggleLocale={localeCtrl.toggle}
 			onReopenGate={gateCtrl.reopen}
 			onSelect={(id) => scrollSpy.setActive(id)}
 		/>
@@ -172,11 +198,23 @@
 	}
 
 	.intro-name {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.4em;
 		font-size: clamp(1.35rem, 2.5vw, 1.85rem);
 		font-weight: 600;
 		line-height: 1.15;
 		letter-spacing: 0.03em;
 		color: var(--ink);
+	}
+
+	.intro-kanji {
+		font-size: 1.18em;
+		font-weight: 400;
+		line-height: 1;
+		letter-spacing: 0.04em;
+		text-transform: none;
 	}
 
 	.intro-sub {

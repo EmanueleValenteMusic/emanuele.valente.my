@@ -1,16 +1,19 @@
 <script lang="ts">
 	import type { SectionDef, SectionId } from '$lib/types/navigation';
+	import type { UiStrings } from '$lib/types/i18n';
+	import { itUi } from '$lib/i18n/it/ui';
 
 	type Props = {
 		sections: SectionDef[];
 		activeId: SectionId;
+		ui?: UiStrings;
 		onSelect: (id: SectionId) => void;
 	};
 
-	let { sections, activeId, onSelect }: Props = $props();
+	let { sections, activeId, ui = itUi, onSelect }: Props = $props();
 </script>
 
-<nav class="sidenav" aria-label="Navigazione sezioni">
+<nav class="sidenav" aria-label={ui.nav.ariaLabel}>
 	<ul class="sidenav-list tnum">
 		{#each sections as sec (sec.id)}
 			<li>

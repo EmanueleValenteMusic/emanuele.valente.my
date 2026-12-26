@@ -1,14 +1,17 @@
 <script lang="ts">
 	import Lightbox from '$lib/components/ui/Lightbox.svelte';
+	import type { UiStrings } from '$lib/types/i18n';
+	import { itUi } from '$lib/i18n/it/ui';
 
 	type Props = {
 		src: string;
 		alt: string;
 		label?: string;
 		objectPosition?: string;
+		ui?: UiStrings;
 	};
 
-	let { src, alt, label, objectPosition = 'center 25%' }: Props = $props();
+	let { src, alt, label, objectPosition = 'center 25%', ui = itUi }: Props = $props();
 	let open = $state(false);
 </script>
 
@@ -17,7 +20,7 @@
 		type="button"
 		class="photo-trigger"
 		onclick={() => (open = true)}
-		aria-label="Ingrandisci immagine: {alt}"
+		aria-label="{ui.media.enlargeImagePrefix} {alt}"
 	>
 		<img {src} {alt} style:object-position={objectPosition} loading="lazy" decoding="async" />
 	</button>
@@ -26,6 +29,7 @@
 <Lightbox
 	items={[{ src, alt, label }]}
 	activeIndex={open ? 0 : null}
+	{ui}
 	onClose={() => (open = false)}
 />
 

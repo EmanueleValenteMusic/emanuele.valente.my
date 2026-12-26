@@ -1,26 +1,31 @@
 <script lang="ts">
 	import type { BioContent } from '$lib/types/content';
+	import type { UiStrings } from '$lib/types/i18n';
+	import type { SectionPhotoAsset } from '$lib/data/live-photos';
+	import { itUi } from '$lib/i18n/it/ui';
 	import SectionHeading from '$lib/components/ui/SectionHeading.svelte';
 	import SectionPhoto from '$lib/components/ui/SectionPhoto.svelte';
 	import Accordion from '$lib/components/ui/Accordion.svelte';
-	import { sectionPhotos } from '$lib/data/live-photos';
 
 	type Props = {
 		content: BioContent;
+		photo: SectionPhotoAsset;
+		ui?: UiStrings;
 	};
 
-	let { content }: Props = $props();
+	let { content, photo, ui = itUi }: Props = $props();
 	let expanded = $state(false);
 </script>
 
 <section id="biografia" class="ev-section" aria-labelledby="heading-biografia">
-	<SectionHeading id="biografia" index="01" title="Biografia" />
+	<SectionHeading id="biografia" index="01" title={ui.bio.title} />
 
 	<SectionPhoto
-		src={sectionPhotos.biografia.src}
-		alt={sectionPhotos.biografia.alt}
-		label="Biografia"
+		src={photo.src}
+		alt={photo.alt}
+		label={ui.bio.photoLabel}
 		objectPosition="center 65%"
+		{ui}
 	/>
 
 	<div class="prose bio-summary">
@@ -37,7 +42,7 @@
 			aria-controls="bio-extended"
 			onclick={() => (expanded = !expanded)}
 		>
-			<span>{expanded ? '− Riduci' : '+ Approfondisci'}</span>
+			<span>{expanded ? ui.bio.collapse : ui.bio.expand}</span>
 		</button>
 	</div>
 

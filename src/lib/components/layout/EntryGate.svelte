@@ -1,6 +1,8 @@
 <script lang="ts">
 	import type { Profile } from '$lib/types/content';
 	import type { ThemeMode } from '$lib/types/theme';
+	import type { UiStrings } from '$lib/types/i18n';
+	import { itUi } from '$lib/i18n/it/ui';
 	import ThemeToggle from '$lib/components/ui/ThemeToggle.svelte';
 	import Lightbox from '$lib/components/ui/Lightbox.svelte';
 	import { openMailClient } from '$lib/logic/email';
@@ -10,11 +12,22 @@
 		isOpen: boolean;
 		timeText: string;
 		theme: ThemeMode;
+		ui?: UiStrings;
 		onEnter: () => void;
 		onToggleTheme: () => void;
+		onToggleLocale: () => void;
 	};
 
-	let { profile, isOpen, timeText, theme, onEnter, onToggleTheme }: Props = $props();
+	let {
+		profile,
+		isOpen,
+		timeText,
+		theme,
+		ui = itUi,
+		onEnter,
+		onToggleTheme,
+		onToggleLocale
+	}: Props = $props();
 	let enterBtn = $state<HTMLButtonElement | null>(null);
 	let portraitOpen = $state(false);
 
@@ -45,7 +58,7 @@
 	role="dialog"
 	aria-modal={isOpen}
 	aria-hidden={!isOpen}
-	aria-label="Biglietto da visita di {profile.fullName}"
+	aria-label="{ui.gate.ariaLabel} {profile.fullName}"
 	inert={!isOpen}
 >
 	<div class="gate-top">
@@ -56,7 +69,16 @@
 		</div>
 		<div class="gate-meta">
 			<span class="gate-loc caps tnum muted">{profile.location} · {timeText}</span>
-			<ThemeToggle {theme} onToggle={onToggleTheme} />
+			<ThemeToggle {theme} onToggle={onToggleTheme} {ui} />
+			<button
+				type="button"
+				class="gate-lang caps"
+				onclick={onToggleLocale}
+				aria-label={ui.locale.toggleAriaLabel}
+				title={ui.locale.toggleTitle}
+			>
+				{ui.locale.buttonLabel}
+			</button>
 		</div>
 	</div>
 
@@ -66,7 +88,7 @@
 				type="button"
 				class="portrait-btn"
 				onclick={() => (portraitOpen = true)}
-				aria-label="Ingrandisci ritratto di {profile.fullName}"
+				aria-label="{ui.gate.enlargePortraitAria} {profile.fullName}"
 			>
 				<img
 					src={profile.portraitSrc}
@@ -91,11 +113,11 @@
 					class="ev-btn ev-btn--inv gate-enter"
 					onclick={onEnter}
 				>
-					<span>Entra</span>
+					<span>{ui.gate.enter}</span>
 					<span aria-hidden="true">↓</span>
 				</button>
 				<a class="ev-btn ev-btn--ghost" href={profile.cvPdfUrl} target="_blank" rel="noopener">
-					CV PDF ↗
+					{ui.gate.cvPdf}
 				</a>
 			</div>
 		</div>
@@ -103,7 +125,7 @@
 
 	<div class="gate-bottom">
 		<button type="button" class="gate-mail link-inline" onclick={openMailClient}>
-			Scrivi email ↗
+			{ui.gate.writeEmail}
 		</button>
 		<ul class="gate-links caps">
 			{#each profile.quickLinks as link (link.url)}
@@ -119,6 +141,7 @@
 	<Lightbox
 		items={[{ src: profile.portraitSrc, alt: profile.portraitAlt, label: profile.fullName }]}
 		activeIndex={portraitOpen ? 0 : null}
+		{ui}
 		onClose={() => (portraitOpen = false)}
 	/>
 </div>
@@ -142,6 +165,19 @@
 		visibility: visible;
 	}
 
+	.entry-gate::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+		background-image: var(--grain-image);
+		background-repeat: repeat;
+		background-size: 160px 160px;
+		opacity: var(--grain-opacity);
+		mix-blend-mode: var(--grain-blend);
+	}
+
 	.entry-gate.closed {
 		transform: translateY(-100%);
 		visibility: hidden;
@@ -153,6 +189,8 @@
 
 	.gate-top,
 	.gate-bottom {
+		position: relative;
+		z-index: 1;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -170,7 +208,24 @@
 	.gate-meta {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--s-3);
+		gap: var(--s-2);
+	}
+
+	.gate-lang {
+		padding: 4px 8px;
+		font-size: var(--text-xs);
+		font-weight: 500;
+		color: var(--ink-muted);
+		border: 1px solid transparent;
+		transition:
+			color var(--dur-fast) var(--ease-editorial),
+			border-color var(--dur-fast) var(--ease-editorial);
+	}
+
+	.gate-lang:hover,
+	.gate-lang:focus-visible {
+		color: var(--ink);
+		border-color: var(--border);
 	}
 
 	.gate-loc {
@@ -184,6 +239,8 @@
 	}
 
 	.gate-center {
+		position: relative;
+		z-index: 1;
 		width: min(760px, 100%);
 		margin-inline: auto;
 		display: grid;

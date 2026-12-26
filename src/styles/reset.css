@@ -29,6 +29,19 @@ body {
 	-moz-osx-font-smoothing: grayscale;
 }
 
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	background-image: var(--grain-image);
+	background-repeat: repeat;
+	background-size: 160px 160px;
+	opacity: var(--grain-opacity);
+	mix-blend-mode: var(--grain-blend);
+}
+
 img,
 picture,
 video,
