@@ -15,7 +15,7 @@ export const projects: MusicProject[] = [
 			"La band vanta oltre 280 concerti in tutta Europa (Italia, UK, Irlanda, Svezia, Danimarca, Norvegia, Germania, Olanda, Belgio, Francia, Spagna, Svizzera, Slovenia) ed è inserita nella mostra permanente del Bluegrass Music Hall of Fame and Museum di Owensboro (Kentucky)."
 		],
 		image: {
-			src: '/images/projects/truffle-valley-boys.jpg',
+			src: './images/projects/truffle-valley-boys.jpg',
 			alt: 'Emanuele Valente al contrabbasso con The Truffle Valley Boys',
 			caption: 'Archivio ufficiale: The Truffle Valley Boys',
 			isExternal: false
@@ -100,7 +100,7 @@ export const projects: MusicProject[] = [
 			'Emanuele Valente: contrabbasso'
 		],
 		image: {
-			src: '/images/projects/pianista-oceano.jpg',
+			src: './images/projects/pianista-oceano.jpg',
 			alt: "La Leggenda del Pianista sull'Oceano",
 			caption: "La Leggenda del Pianista sull'Oceano",
 			isExternal: false
@@ -123,7 +123,7 @@ export const projects: MusicProject[] = [
 			'Registrazione televisiva integrale trasmessa da Primocanale nel dicembre 2020 con Mila Ogliastro e il trio ritmico. Tutti e cinque i brani sono archiviati localmente e riproducibili direttamente da questa pagina.'
 		],
 		image: {
-			src: '/videos/primocanale/blues-for-herb.jpg',
+			src: './videos/primocanale/blues-for-herb.jpg',
 			alt: 'Frame dalla sessione televisiva Primocanale di Mila Ogliastro & The Trio',
 			caption: 'Viaggio in Liguria, Primocanale (2020)',
 			isExternal: false
@@ -134,8 +134,8 @@ export const projects: MusicProject[] = [
 				title: 'Let it snow',
 				artist: 'Mila Ogliastro & The Trio',
 				year: 2020,
-				src: '/videos/primocanale/let-it-snow.mp4',
-				poster: '/videos/primocanale/let-it-snow.jpg',
+				src: './videos/primocanale/let-it-snow.mp4',
+				poster: './videos/primocanale/let-it-snow.jpg',
 				sourceLabel: 'Primocanale',
 				sourceUrl:
 					'https://www.primocanale.it/archivio-video/121803-mila-ogliastro-and-the-trio-let-it-snow.html'
@@ -145,8 +145,8 @@ export const projects: MusicProject[] = [
 				title: 'Cheek to cheek',
 				artist: 'Mila Ogliastro & The Trio',
 				year: 2020,
-				src: '/videos/primocanale/cheek-to-cheek.mp4',
-				poster: '/videos/primocanale/cheek-to-cheek.jpg',
+				src: './videos/primocanale/cheek-to-cheek.mp4',
+				poster: './videos/primocanale/cheek-to-cheek.jpg',
 				sourceLabel: 'Primocanale',
 				sourceUrl:
 					'https://www.primocanale.it/archivio-video/121804-mila-ogliastro-and-the-trio-cheek-to-cheek.html'
@@ -156,8 +156,8 @@ export const projects: MusicProject[] = [
 				title: "I've got you under my skin",
 				artist: 'Mila Ogliastro & The Trio',
 				year: 2020,
-				src: '/videos/primocanale/ive-got-you-under-my-skin.mp4',
-				poster: '/videos/primocanale/ive-got-you-under-my-skin.jpg',
+				src: './videos/primocanale/ive-got-you-under-my-skin.mp4',
+				poster: './videos/primocanale/ive-got-you-under-my-skin.jpg',
 				sourceLabel: 'Primocanale',
 				sourceUrl:
 					'https://www.primocanale.it/archivio-video/121805-mila-ogliastro-and-the-trio-i-ve-got-you-under-my-skin.html'
@@ -167,8 +167,8 @@ export const projects: MusicProject[] = [
 				title: 'Blues for Herb',
 				artist: 'Mila Ogliastro & The Trio',
 				year: 2020,
-				src: '/videos/primocanale/blues-for-herb.mp4',
-				poster: '/videos/primocanale/blues-for-herb.jpg',
+				src: './videos/primocanale/blues-for-herb.mp4',
+				poster: './videos/primocanale/blues-for-herb.jpg',
 				sourceLabel: 'Primocanale',
 				sourceUrl:
 					'https://www.primocanale.it/archivio-video/121806-mila-ogliastro-and-the-trio-blues-for-herb.html'
@@ -178,8 +178,8 @@ export const projects: MusicProject[] = [
 				title: 'Thou swell',
 				artist: 'Mila Ogliastro & The Trio',
 				year: 2020,
-				src: '/videos/primocanale/thou-swell.mp4',
-				poster: '/videos/primocanale/thou-swell.jpg',
+				src: './videos/primocanale/thou-swell.mp4',
+				poster: './videos/primocanale/thou-swell.jpg',
 				sourceLabel: 'Primocanale',
 				sourceUrl:
 					'https://www.primocanale.it/archivio-video/121807-mila-ogliastro-and-the-trio-thou-swell.html'
@@ -200,7 +200,7 @@ export const projects: MusicProject[] = [
 			"Ha preso parte a eventi speciali del club come la Count Basie Jazz Band in apertura a Paolo Fresu e Daniele Di Bonaventura ai Giardini Luzzati (2019), le aperture di stagione e il progetto educativo 'Il Jazz va a Scuola' presso l'IC Marassi di Genova (maggio 2021)."
 		],
 		image: {
-			src: '/images/projects/count-basie.jpg',
+			src: './images/projects/count-basie.jpg',
 			alt: 'Count Basie Jazz Club, Genova',
 			caption: 'Count Basie Jazz Club, Genova',
 			isExternal: false
@@ -251,7 +251,7 @@ export const projects: MusicProject[] = [
 			'Legato ai workshop annuali del Tetracordo di Isernia (2015-2022), ha suonato stabilmente nel Tetracordo Ensemble partecipando al Festival dei Due Mondi di Spoleto (Casa Menotti, 2017 e 2018), al club Jazz Cellar 11 di Vilnius (Lituania, 2019) e alle edizioni del festival molisano.'
 		],
 		image: {
-			src: '/images/projects/tetracordo.jpg',
+			src: './images/projects/tetracordo.jpg',
 			alt: 'Il Tetracordo Jazz Festival, Isernia',
 			caption: 'Il Tetracordo Jazz Festival',
 			isExternal: false
@@ -276,7 +276,7 @@ export const projects: MusicProject[] = [
 			"Nell'ottobre 2026 il quartetto (Susanna Massetti voce, Simone Cosso chitarra, Emanuele Valente contrabbasso, Giorgio Griffa batteria) si è esibito in Romania con il supporto dell'Istituto Italiano di Cultura di Bucarest: Emil Bizga Jazz Club, Jazzbook e Johnny Răducanu International Jazz Festival di Brăila."
 		],
 		image: {
-			src: '/images/projects/susanna-massetti-romania-2026.jpg',
+			src: './images/projects/susanna-massetti-romania-2026.jpg',
 			alt: 'Locandina Susanna Massetti 4et Romania Tour October 2026',
 			caption: 'Locandina ufficiale: Romania Tour, ottobre 2026',
 			isExternal: false
@@ -306,7 +306,7 @@ export const projects: MusicProject[] = [
 			'La timbrica acustica costruita attorno a ukulele, sax, flauto, ukulele basso e batteria accompagna sia le serate nei club genovesi (Louisiana Jazz Club, Count Basie Jazz Club) sia festival, feste ed eventi privati in Liguria e nel Nord Italia.'
 		],
 		image: {
-			src: '/images/projects/uke-swing.jpg',
+			src: './images/projects/uke-swing.jpg',
 			alt: 'Locandina Uke Swing live al Louisiana Jazz Club di Genova',
 			caption: 'Uke Swing, Louisiana Jazz Club (Genova)',
 			isExternal: false
@@ -343,7 +343,7 @@ export const projects: MusicProject[] = [
 			"Emanuele Valente suona il contrabbasso nell'orchestra d'archi (diretta dal M° Francesco Raspaolo) e nelle grandi produzioni annuali: Dialoghi in orchestra (2022), Pink Floyd Night (2023, 2026), Quadri di un'esposizione (2024) e Popular Music in Orchestra a Palazzo Ducale (2025)."
 		],
 		image: {
-			src: '/images/projects/nuova-orchestra-genovese.jpg',
+			src: './images/projects/nuova-orchestra-genovese.jpg',
 			alt: 'Nuova Orchestra Genovese ETS in concerto',
 			caption: 'Nuova Orchestra Genovese ETS',
 			isExternal: false
@@ -370,7 +370,7 @@ export const projects: MusicProject[] = [
 			'Sul versante gypsy jazz / manouche ha collaborato con Les Garçons de Belleville (Eddie Lang Jazz Festival 2017) e con il quartetto Madame Belleville.'
 		],
 		image: {
-			src: '/images/projects/emanuele-leader-live.jpg',
+			src: './images/projects/emanuele-leader-live.jpg',
 			alt: 'Emanuele Valente dal vivo al contrabbasso',
 			caption: 'Live @ La Claque, Genova',
 			isExternal: false

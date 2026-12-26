@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { concerts } from '../src/lib/data/concerts';
+import { contactLinks } from '../src/lib/data/contacts';
 import { education, workshops } from '../src/lib/data/education';
 import { concertLivePhotos, sectionPhotos } from '../src/lib/data/live-photos';
 import { nogConcerts } from '../src/lib/data/nog-concerts';
 import { photos } from '../src/lib/data/photography';
+import { profile } from '../src/lib/data/profile';
 import { projects } from '../src/lib/data/projects';
 import { softwareProjects } from '../src/lib/data/software';
 import { teachingRoles } from '../src/lib/data/teaching';
@@ -67,10 +69,27 @@ describe('data integrity', () => {
 	it('contains 221 categorized photography items with thumb and full paths', () => {
 		expect(photos.length).toBe(221);
 		for (const p of photos) {
-			expect(p.thumbSrc.startsWith('/images/photography/thumbs/')).toBe(true);
-			expect(p.src.startsWith('/images/photography/full/')).toBe(true);
+			expect(p.thumbSrc.startsWith('./images/photography/thumbs/')).toBe(true);
+			expect(p.src.startsWith('./images/photography/full/')).toBe(true);
 			expect(p.width).toBeGreaterThan(0);
 			expect(p.height).toBeGreaterThan(0);
+		}
+	});
+
+	it('uses relative ./ asset paths for GitHub Pages subpath compatibility', () => {
+		const localPaths: string[] = [
+			profile.portraitSrc,
+			profile.cvPdfUrl,
+			...contactLinks.filter((c) => c.kind === 'document').map((c) => c.href),
+			...softwareProjects.map((s) => s.screenshot?.src ?? '').filter(Boolean),
+			...projects.map((p) => p.image?.src ?? '').filter(Boolean),
+			...projects.flatMap((p) => p.localVideos?.flatMap((v) => [v.src, v.poster]) ?? []),
+			...Object.values(sectionPhotos).flatMap((p) => [p.thumbSrc, p.src]),
+			...concertLivePhotos.flatMap((p) => [p.thumbSrc, p.src]),
+			...photos.flatMap((p) => [p.thumbSrc, p.src])
+		];
+		for (const assetPath of localPaths) {
+			expect(assetPath.startsWith('./'), `expected relative path, got: ${assetPath}`).toBe(true);
 		}
 	});
 

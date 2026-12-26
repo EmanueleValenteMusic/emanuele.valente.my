@@ -12,7 +12,7 @@ export const softwareProjects: SoftwareProject[] = [
 		demoUrl: 'https://emanuelevalentemusic.github.io/variazioni/',
 		status: 'active',
 		screenshot: {
-			src: '/images/software/variazioni.jpg',
+			src: './images/software/variazioni.jpg',
 			alt: "Screenshot dell'applicazione Variazioni"
 		}
 	},
@@ -27,7 +27,7 @@ export const softwareProjects: SoftwareProject[] = [
 		demoUrl: 'https://emanuelevalentemusic.github.io/componiamo/',
 		status: 'active',
 		screenshot: {
-			src: '/images/software/componiamo.jpg',
+			src: './images/software/componiamo.jpg',
 			alt: "Screenshot dell'applicazione Componiamo"
 		}
 	},
@@ -42,7 +42,7 @@ export const softwareProjects: SoftwareProject[] = [
 		demoUrl: 'https://emanuelevalentemusic.github.io/alleniamolorecchio/',
 		status: 'fork',
 		screenshot: {
-			src: '/images/software/alleniamolorecchio.jpg',
+			src: './images/software/alleniamolorecchio.jpg',
 			alt: "Screenshot dell'applicazione Alleniamo l'orecchio"
 		}
 	}

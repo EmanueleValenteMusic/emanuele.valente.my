@@ -43,7 +43,7 @@
 		alternateName: profile.handle,
 		jobTitle: profile.roles.join(', '),
 		url: `https://${profile.domain}/`,
-		image: `https://${profile.domain}${profile.portraitSrc}`,
+		image: `https://${profile.domain}/${profile.portraitSrc.replace(/^\.?\//, '')}`,
 		address: {
 			'@type': 'PostalAddress',
 			addressLocality: 'Genova',

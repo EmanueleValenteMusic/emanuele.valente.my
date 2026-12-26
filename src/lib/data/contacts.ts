@@ -5,7 +5,7 @@ export const contactLinks: ContactLink[] = [
 		id: 'cl-cv',
 		label: 'Curriculum Vitae (PDF)',
 		value: 'CV_Emanuele_Valente_2026.pdf',
-		href: '/cv/CV_Emanuele_Valente_2026.pdf',
+		href: './cv/CV_Emanuele_Valente_2026.pdf',
 		kind: 'document'
 	},
 	{

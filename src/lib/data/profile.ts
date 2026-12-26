@@ -9,10 +9,10 @@ export const profile: Profile = {
 	timezone: 'Europe/Rome',
 	domain: 'emanuele.valente.my',
 	tagline: 'Jazz · Bluegrass · Classica · Didattica · Software',
-	portraitSrc: '/images/portrait/emanuele-portrait.jpg',
+	portraitSrc: './images/portrait/emanuele-portrait.jpg',
 	portraitAlt: 'Emanuele Valente al contrabbasso dal vivo',
 	lastUpdated: '2026-12-26',
-	cvPdfUrl: '/cv/CV_Emanuele_Valente_2026.pdf',
+	cvPdfUrl: './cv/CV_Emanuele_Valente_2026.pdf',
 	quickLinks: [
 		{ label: 'YT', url: 'https://www.youtube.com/@EmanueleValente' },
 		{ label: 'IG', url: 'https://www.instagram.com/melevalente/' },

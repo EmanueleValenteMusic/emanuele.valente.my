@@ -58,18 +58,25 @@
 		padding: 2px 6px;
 		font-size: var(--text-xs);
 		color: var(--ink-muted);
-		transition:
-			background-color var(--dur-fast) var(--ease-editorial),
-			color var(--dur-fast) var(--ease-editorial);
+		user-select: none;
+		-webkit-tap-highlight-color: transparent;
+		transition: color var(--dur-fast) var(--ease-editorial);
 	}
 
-	.sidenav-link:hover,
-	.sidenav-link:focus-visible {
+	.sidenav-link:hover {
 		color: var(--ink);
+	}
+
+	.sidenav-link:focus:not(:focus-visible) {
+		outline: none;
 	}
 
 	.sidenav-link.active {
 		background: var(--inv-bg);
+		color: var(--inv-ink);
+	}
+
+	.sidenav-link.active:hover {
 		color: var(--inv-ink);
 	}
 
