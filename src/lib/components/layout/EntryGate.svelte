@@ -4,7 +4,6 @@
 	import type { UiStrings } from '$lib/types/i18n';
 	import { itUi } from '$lib/i18n/it/ui';
 	import ThemeToggle from '$lib/components/ui/ThemeToggle.svelte';
-	import Lightbox from '$lib/components/ui/Lightbox.svelte';
 	import { openMailClient } from '$lib/logic/email';
 
 	type Props = {
@@ -29,10 +28,9 @@
 		onToggleLocale
 	}: Props = $props();
 	let enterBtn = $state<HTMLButtonElement | null>(null);
-	let portraitOpen = $state(false);
 
 	function handleKeydown(e: KeyboardEvent) {
-		if (!isOpen || portraitOpen) return;
+		if (!isOpen) return;
 		if (e.key === 'Enter' && document.activeElement === document.body) {
 			e.preventDefault();
 			onEnter();
@@ -61,6 +59,17 @@
 	aria-label="{ui.gate.ariaLabel} {profile.fullName}"
 	inert={!isOpen}
 >
+	<img
+		class="gate-bg"
+		src={profile.portraitSrc}
+		alt={profile.portraitAlt}
+		width="2880"
+		height="1620"
+		loading="eager"
+		decoding="sync"
+	/>
+	<div class="gate-scrim" aria-hidden="true"></div>
+
 	<div class="gate-top">
 		<div class="gate-brand caps tnum">
 			<span>{profile.shortName}</span>
@@ -83,24 +92,6 @@
 	</div>
 
 	<div class="gate-center">
-		<figure class="portrait-frame">
-			<button
-				type="button"
-				class="portrait-btn"
-				onclick={() => (portraitOpen = true)}
-				aria-label="{ui.gate.enlargePortraitAria} {profile.fullName}"
-			>
-				<img
-					src={profile.portraitSrc}
-					alt={profile.portraitAlt}
-					width="450"
-					height="562"
-					loading="eager"
-					decoding="sync"
-				/>
-			</button>
-		</figure>
-
 		<div class="gate-identity">
 			<p class="gate-name">{profile.fullName}</p>
 			<p class="gate-roles">{profile.roles.join(' · ')}</p>
@@ -137,26 +128,33 @@
 			{/each}
 		</ul>
 	</div>
-
-	<Lightbox
-		items={[{ src: profile.portraitSrc, alt: profile.portraitAlt, label: profile.fullName }]}
-		activeIndex={portraitOpen ? 0 : null}
-		{ui}
-		onClose={() => (portraitOpen = false)}
-	/>
 </div>
 
 <style>
 	.entry-gate {
+		--bg: #000000;
+		--bg-elevated: #0e0e0e;
+		--ink: #f5f4f0;
+		--ink-muted: #b0b0ac;
+		--ink-subtle: #848480;
+		--border: rgba(245, 244, 240, 0.22);
+		--border-strong: rgba(245, 244, 240, 0.5);
+		--accent: #f5f4f0;
+		--inv-bg: #f5f4f0;
+		--inv-ink: #080808;
+		--grain-opacity: 0.1;
+		--grain-blend: screen;
+
 		position: fixed;
 		inset: 0;
 		z-index: var(--z-gate);
 		height: 100dvh;
+		overflow: hidden;
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
 		padding: var(--s-4) var(--page-px);
-		background: var(--bg);
+		background: #000000;
 		color: var(--ink);
 		transform: translateY(0);
 		transition:
@@ -169,7 +167,7 @@
 		content: '';
 		position: absolute;
 		inset: 0;
-		z-index: 0;
+		z-index: 2;
 		pointer-events: none;
 		background-image: var(--grain-image);
 		background-repeat: repeat;
@@ -187,10 +185,72 @@
 			visibility 0s linear var(--dur-gate);
 	}
 
+	.gate-bg {
+		position: absolute;
+		top: 0;
+		left: 0;
+		z-index: 0;
+		width: 100%;
+		height: 58dvh;
+		object-fit: cover;
+		object-position: 74% 18%;
+		pointer-events: none;
+		user-select: none;
+	}
+
+	.gate-scrim {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		pointer-events: none;
+		background: linear-gradient(
+			to bottom,
+			rgba(0, 0, 0, 0.82) 0%,
+			rgba(0, 0, 0, 0.45) 8%,
+			rgba(0, 0, 0, 0) 18%,
+			rgba(0, 0, 0, 0) 40%,
+			rgba(0, 0, 0, 0.92) 56%,
+			#000000 66%
+		);
+	}
+
+	@media (min-width: 768px) {
+		.gate-bg {
+			inset: 0;
+			height: 100%;
+			object-position: 75% 28%;
+		}
+
+		.gate-scrim {
+			background:
+				radial-gradient(
+					ellipse 48vw 62vh at 20% 50%,
+					rgba(0, 0, 0, 0.72) 0%,
+					rgba(0, 0, 0, 0.42) 45%,
+					rgba(0, 0, 0, 0) 78%
+				),
+				linear-gradient(
+					90deg,
+					rgba(0, 0, 0, 0.92) 0%,
+					rgba(0, 0, 0, 0.76) 34%,
+					rgba(0, 0, 0, 0.28) 50%,
+					rgba(0, 0, 0, 0) 68%
+				),
+				linear-gradient(
+					to bottom,
+					rgba(0, 0, 0, 0.82) 0%,
+					rgba(0, 0, 0, 0.48) 7%,
+					rgba(0, 0, 0, 0) 16%,
+					rgba(0, 0, 0, 0) 88%,
+					rgba(0, 0, 0, 0.65) 100%
+				);
+		}
+	}
+
 	.gate-top,
 	.gate-bottom {
 		position: relative;
-		z-index: 1;
+		z-index: 3;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -240,58 +300,27 @@
 
 	.gate-center {
 		position: relative;
-		z-index: 1;
-		width: min(760px, 100%);
-		margin-inline: auto;
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: var(--s-6);
-		align-items: center;
+		z-index: 3;
+		width: 100%;
+		max-width: 100%;
+		margin-top: auto;
+		padding-bottom: var(--s-4);
 	}
 
-	@media (min-width: 720px) {
+	@media (min-width: 768px) {
 		.gate-center {
-			grid-template-columns: 240px 1fr;
-			gap: var(--s-12);
+			width: min(500px, 42vw);
+			max-width: none;
+			margin-top: 0;
+			margin-inline: 0;
+			padding-bottom: 0;
+			padding-left: clamp(0px, 3vw, 48px);
 		}
-	}
-
-	.portrait-frame {
-		width: min(210px, 52vw);
-		aspect-ratio: 4 / 5;
-		border: 1px solid var(--border-strong);
-		overflow: hidden;
-		background: var(--bg-elevated);
-		animation: ev-portrait var(--dur-slow) var(--ease-out-expo) both;
-	}
-
-	@media (min-width: 720px) {
-		.portrait-frame {
-			width: 240px;
-		}
-	}
-
-	.portrait-btn {
-		display: block;
-		width: 100%;
-		height: 100%;
-		cursor: zoom-in;
-	}
-
-	.portrait-btn img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		object-position: center 20%;
-		transition: transform var(--dur-base) var(--ease-out-expo);
-	}
-
-	.portrait-btn:hover img,
-	.portrait-btn:focus-visible img {
-		transform: scale(1.025);
 	}
 
 	.gate-identity {
+		position: relative;
+		z-index: 1;
 		display: flex;
 		flex-direction: column;
 		gap: var(--s-3);
@@ -299,22 +328,24 @@
 	}
 
 	.gate-name {
-		font-size: var(--text-display);
+		font-size: clamp(1.75rem, 3.2vw, 2.75rem);
 		font-weight: 500;
 		line-height: 1.08;
 		letter-spacing: -0.02em;
 		text-transform: uppercase;
+		text-shadow: 0 2px 16px rgba(0, 0, 0, 0.72);
 	}
 
 	.gate-roles {
 		font-size: var(--text-base);
 		color: var(--accent);
+		text-shadow: 0 2px 16px rgba(0, 0, 0, 0.72);
 	}
 
 	.gate-tagline {
 		font-size: var(--text-sm);
 		max-width: 52ch;
-		text-wrap: balance;
+		text-shadow: 0 2px 16px rgba(0, 0, 0, 0.72);
 	}
 
 	.gate-cta-row {
@@ -328,6 +359,13 @@
 	.gate-enter {
 		padding: 10px 22px;
 		font-weight: 500;
+	}
+
+	.gate-enter:hover,
+	.gate-enter:focus-visible {
+		background: #ffffff;
+		border-color: #ffffff;
+		color: #080808;
 	}
 
 	.gate-mail {

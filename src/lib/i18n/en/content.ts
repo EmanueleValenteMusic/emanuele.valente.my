@@ -13,7 +13,7 @@ export const enBundle: LocaleBundle = {
 		timezone: 'Europe/Rome',
 		domain: 'emanuele.valente.my',
 		tagline: 'Jazz · Bluegrass · Classical · Teaching · Software',
-		portraitSrc: './images/portrait/emanuele-portrait.jpg',
+		portraitSrc: './images/portrait/emanuele-gate.jpg',
 		portraitAlt: 'Emanuele Valente playing double bass live',
 		lastUpdated: '2026-12-26',
 		cvPdfUrl: './cv/CV_Emanuele_Valente_2026.pdf',
