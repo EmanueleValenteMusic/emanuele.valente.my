@@ -130,70 +130,77 @@ export const projects: MusicProject[] = [
 		shortDescription:
 			'Sessione televisiva di sette brani swing e standard jazz per la trasmissione Viaggio in Liguria su Primocanale.',
 		fullDescription: [
-			'Registrazione televisiva integrale trasmessa da Primocanale nel dicembre 2020 con Mila Ogliastro e il trio ritmico. Tutti e sette i brani sono archiviati localmente e riproducibili direttamente da questa pagina.'
+			'Registrazione televisiva integrale trasmessa da Primocanale nel dicembre 2020 con Mila Ogliastro e il trio ritmico. Tutti e sette i brani sono riproducibili su YouTube direttamente da questa pagina.'
 		],
 		image: {
-			src: './videos/primocanale/thou-swell.jpg',
+			src: './images/projects/mila-primocanale.jpg',
 			alt: 'Frame dalla sessione televisiva Primocanale di Mila Ogliastro & The Trio',
 			caption: 'Viaggio in Liguria, Primocanale (2020)',
 			isExternal: false
 		},
-		localVideos: [
+		youtubeVideos: [
 			{
-				id: 'pc-blues-for-herb',
+				id: '6nW9mZ1CvEE',
 				title: 'Blues For Herb',
 				artist: 'Mila Ogliastro & The Trio',
+				date: '2020-12-17',
 				year: 2020,
-				src: './videos/primocanale/blues-for-herb.mp4',
-				poster: './videos/primocanale/blues-for-herb.jpg'
+				duration: '3:44',
+				category: 'live'
 			},
 			{
-				id: 'pc-let-it-snow',
+				id: 'CRnJssBZqHk',
 				title: 'Let It Snow',
 				artist: 'Mila Ogliastro & The Trio',
+				date: '2020-12-17',
 				year: 2020,
-				src: './videos/primocanale/let-it-snow.mp4',
-				poster: './videos/primocanale/let-it-snow.jpg'
+				duration: '2:31',
+				category: 'live'
 			},
 			{
-				id: 'pc-lover-come-back-to-me',
+				id: 'vSvC5f2Jh10',
 				title: 'Lover Come Back To Me',
 				artist: 'Mila Ogliastro & The Trio',
+				date: '2020-12-17',
 				year: 2020,
-				src: './videos/primocanale/lover-come-back-to-me.mp4',
-				poster: './videos/primocanale/lover-come-back-to-me.jpg'
+				duration: '4:00',
+				category: 'live'
 			},
 			{
-				id: 'pc-teach-me-tonight',
+				id: 'yMtdgwgfjGw',
 				title: 'Teach Me Tonight',
 				artist: 'Mila Ogliastro & The Trio',
+				date: '2020-12-17',
 				year: 2020,
-				src: './videos/primocanale/teach-me-tonight.mp4',
-				poster: './videos/primocanale/teach-me-tonight.jpg'
+				duration: '3:05',
+				category: 'live'
 			},
 			{
-				id: 'pc-thou-swell',
+				id: 'LMkXHB27juk',
 				title: 'Thou Swell',
 				artist: 'Mila Ogliastro & The Trio',
+				date: '2020-12-17',
 				year: 2020,
-				src: './videos/primocanale/thou-swell.mp4',
-				poster: './videos/primocanale/thou-swell.jpg'
+				duration: '3:48',
+				category: 'live'
 			},
 			{
-				id: 'pc-tricotism',
+				id: 'AdTuIFcT-8A',
 				title: 'Tricotism',
 				artist: 'Mila Ogliastro & The Trio',
+				date: '2020-12-17',
 				year: 2020,
-				src: './videos/primocanale/tricotism.mp4',
-				poster: './videos/primocanale/tricotism.jpg'
+				duration: '4:14',
+				category: 'live'
 			},
 			{
-				id: 'pc-under-my-skin',
+				id: '47_kEA6LFrU',
 				title: "I've Got You Under My Skin",
 				artist: 'Mila Ogliastro & The Trio',
+				date: '2020-12-17',
 				year: 2020,
-				src: './videos/primocanale/under-my-skin.mp4',
-				poster: './videos/primocanale/under-my-skin.jpg'
+				duration: '8:41',
+				category: 'live'
 			}
 		]
 	},

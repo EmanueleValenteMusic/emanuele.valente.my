@@ -51,7 +51,7 @@
 	<div class="yt-meta">
 		<div class="yt-title">{video.title}</div>
 		<div class="yt-sub muted tnum">
-			<span>{video.year} · {video.duration}</span>
+			<span>{#if video.artist}{video.artist}{' · '}{/if}{video.year} · {video.duration}</span>
 			<a
 				class="link-inline"
 				href={getYouTubeWatchUrl(video.id)}
@@ -124,6 +124,15 @@
 		color: var(--inv-ink);
 		font-size: var(--text-xs);
 		font-weight: 500;
+		transition:
+			background-color var(--dur-fast) var(--ease-editorial),
+			color var(--dur-fast) var(--ease-editorial);
+	}
+
+	.yt-trigger:hover .yt-play,
+	.yt-trigger:focus-visible .yt-play {
+		background: var(--accent);
+		color: #ffffff;
 	}
 
 	.yt-meta {

@@ -5,6 +5,16 @@ import { tvbConcerts } from './tvb-concerts';
 const curatedConcerts: ConcertItem[] = [
 	// 2026
 	{
+		id: 'c-20261227-tetracordo-isernia',
+		date: '2026-12-27',
+		year: 2026,
+		title: 'Tetracordo Ensemble - La Forma della Memoria',
+		venue: 'Auditorium 10 Settembre 1943',
+		city: 'Isernia',
+		category: 'jazz',
+		sourceUrl: 'https://www.tetracordojazz.org/home'
+	},
+	{
 		id: 'c-20261223-claque',
 		date: '2026-12-23',
 		year: 2026,

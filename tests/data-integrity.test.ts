@@ -63,7 +63,7 @@ describe('data integrity', () => {
 	it('includes the Truffle Valley Boys and orchestral Nuova Orchestra Genovese archives', () => {
 		expect(tvbConcerts.length).toBeGreaterThanOrEqual(280);
 		expect(nogConcerts.length).toBe(11);
-		expect(concerts.length).toBe(tvbConcerts.length + nogConcerts.length + 61);
+		expect(concerts.length).toBe(tvbConcerts.length + nogConcerts.length + 62);
 	});
 
 	it('contains 221 categorized photography items with thumb and full paths', () => {

@@ -6,6 +6,7 @@ export type ExternalLink = {
 export type YouTubeVideo = {
 	id: string;
 	title: string;
+	artist?: string;
 	date: string; // 'YYYY-MM-DD'
 	year: number;
 	duration: string;
