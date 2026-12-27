@@ -128,71 +128,72 @@ export const projects: MusicProject[] = [
 		category: 'jazz',
 		role: 'Contrabbasso',
 		shortDescription:
-			'Sessione televisiva di cinque brani swing e standard jazz per la trasmissione Viaggio in Liguria su Primocanale.',
+			'Sessione televisiva di sette brani swing e standard jazz per la trasmissione Viaggio in Liguria su Primocanale.',
 		fullDescription: [
-			'Registrazione televisiva integrale trasmessa da Primocanale nel dicembre 2020 con Mila Ogliastro e il trio ritmico. Tutti e cinque i brani sono archiviati localmente e riproducibili direttamente da questa pagina.'
+			'Registrazione televisiva integrale trasmessa da Primocanale nel dicembre 2020 con Mila Ogliastro e il trio ritmico. Tutti e sette i brani sono archiviati localmente e riproducibili direttamente da questa pagina.'
 		],
 		image: {
-			src: './videos/primocanale/blues-for-herb.jpg',
+			src: './videos/primocanale/thou-swell.jpg',
 			alt: 'Frame dalla sessione televisiva Primocanale di Mila Ogliastro & The Trio',
 			caption: 'Viaggio in Liguria, Primocanale (2020)',
 			isExternal: false
 		},
 		localVideos: [
 			{
-				id: 'pc-let-it-snow',
-				title: 'Let it snow',
-				artist: 'Mila Ogliastro & The Trio',
-				year: 2020,
-				src: './videos/primocanale/let-it-snow.mp4',
-				poster: './videos/primocanale/let-it-snow.jpg',
-				sourceLabel: 'Primocanale',
-				sourceUrl:
-					'https://www.primocanale.it/archivio-video/121803-mila-ogliastro-and-the-trio-let-it-snow.html'
-			},
-			{
-				id: 'pc-cheek-to-cheek',
-				title: 'Cheek to cheek',
-				artist: 'Mila Ogliastro & The Trio',
-				year: 2020,
-				src: './videos/primocanale/cheek-to-cheek.mp4',
-				poster: './videos/primocanale/cheek-to-cheek.jpg',
-				sourceLabel: 'Primocanale',
-				sourceUrl:
-					'https://www.primocanale.it/archivio-video/121804-mila-ogliastro-and-the-trio-cheek-to-cheek.html'
-			},
-			{
-				id: 'pc-under-my-skin',
-				title: "I've got you under my skin",
-				artist: 'Mila Ogliastro & The Trio',
-				year: 2020,
-				src: './videos/primocanale/ive-got-you-under-my-skin.mp4',
-				poster: './videos/primocanale/ive-got-you-under-my-skin.jpg',
-				sourceLabel: 'Primocanale',
-				sourceUrl:
-					'https://www.primocanale.it/archivio-video/121805-mila-ogliastro-and-the-trio-i-ve-got-you-under-my-skin.html'
-			},
-			{
 				id: 'pc-blues-for-herb',
-				title: 'Blues for Herb',
+				title: 'Blues For Herb',
 				artist: 'Mila Ogliastro & The Trio',
 				year: 2020,
 				src: './videos/primocanale/blues-for-herb.mp4',
-				poster: './videos/primocanale/blues-for-herb.jpg',
-				sourceLabel: 'Primocanale',
-				sourceUrl:
-					'https://www.primocanale.it/archivio-video/121806-mila-ogliastro-and-the-trio-blues-for-herb.html'
+				poster: './videos/primocanale/blues-for-herb.jpg'
+			},
+			{
+				id: 'pc-let-it-snow',
+				title: 'Let It Snow',
+				artist: 'Mila Ogliastro & The Trio',
+				year: 2020,
+				src: './videos/primocanale/let-it-snow.mp4',
+				poster: './videos/primocanale/let-it-snow.jpg'
+			},
+			{
+				id: 'pc-lover-come-back-to-me',
+				title: 'Lover Come Back To Me',
+				artist: 'Mila Ogliastro & The Trio',
+				year: 2020,
+				src: './videos/primocanale/lover-come-back-to-me.mp4',
+				poster: './videos/primocanale/lover-come-back-to-me.jpg'
+			},
+			{
+				id: 'pc-teach-me-tonight',
+				title: 'Teach Me Tonight',
+				artist: 'Mila Ogliastro & The Trio',
+				year: 2020,
+				src: './videos/primocanale/teach-me-tonight.mp4',
+				poster: './videos/primocanale/teach-me-tonight.jpg'
 			},
 			{
 				id: 'pc-thou-swell',
-				title: 'Thou swell',
+				title: 'Thou Swell',
 				artist: 'Mila Ogliastro & The Trio',
 				year: 2020,
 				src: './videos/primocanale/thou-swell.mp4',
-				poster: './videos/primocanale/thou-swell.jpg',
-				sourceLabel: 'Primocanale',
-				sourceUrl:
-					'https://www.primocanale.it/archivio-video/121807-mila-ogliastro-and-the-trio-thou-swell.html'
+				poster: './videos/primocanale/thou-swell.jpg'
+			},
+			{
+				id: 'pc-tricotism',
+				title: 'Tricotism',
+				artist: 'Mila Ogliastro & The Trio',
+				year: 2020,
+				src: './videos/primocanale/tricotism.mp4',
+				poster: './videos/primocanale/tricotism.jpg'
+			},
+			{
+				id: 'pc-under-my-skin',
+				title: "I've Got You Under My Skin",
+				artist: 'Mila Ogliastro & The Trio',
+				year: 2020,
+				src: './videos/primocanale/under-my-skin.mp4',
+				poster: './videos/primocanale/under-my-skin.jpg'
 			}
 		]
 	},

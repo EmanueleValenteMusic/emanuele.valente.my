@@ -20,8 +20,8 @@ export type LocalVideo = {
 	year: number;
 	src: string;
 	poster: string;
-	sourceLabel: string;
-	sourceUrl: string;
+	sourceLabel?: string;
+	sourceUrl?: string;
 };
 
 export type Profile = {

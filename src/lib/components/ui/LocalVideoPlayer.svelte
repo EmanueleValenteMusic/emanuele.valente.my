@@ -22,9 +22,11 @@
 		<div class="lv-title">{video.title}</div>
 		<div class="lv-sub muted tnum">
 			<span>{video.artist} · {video.year}</span>
-			<a class="link-inline" href={video.sourceUrl} target="_blank" rel="noopener noreferrer">
-				{video.sourceLabel} ↗
-			</a>
+			{#if video.sourceUrl && video.sourceLabel}
+				<a class="link-inline" href={video.sourceUrl} target="_blank" rel="noopener noreferrer">
+					{video.sourceLabel} ↗
+				</a>
+			{/if}
 		</div>
 	</div>
 </article>
