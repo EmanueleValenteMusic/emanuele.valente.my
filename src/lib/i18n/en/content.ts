@@ -415,7 +415,7 @@ export const enBundle: LocaleBundle = {
 				'Theatrical adaptation of Novecento by Alessandro Baricco, starring Igor Chierici and directed by Luca Cicolella.',
 			fullDescription: [
 				'A live music-theatre production in which the Atlantic Jazz Band underscores Igor Chierici’s storytelling, evoking the atmosphere of the ocean liner Virginian.',
-				'In November 2017 the production toured Sicily (Teatro Mobile and Teatro ABC in Catania, Teatro Garibaldi in Giarre, Teatro Odeon in Canicattì). In 2019 it appeared at the Borgio Verezzi Theatre Festival and the Cervo International Chamber Music Festival (August 2, 2019, Piazza dei Corallini).'
+				'In November 2017 the production toured Sicily (Teatro Mobile and Teatro ABC in Catania, Teatro Garibaldi in Giarre, Teatro Odeon in Canicattì) and appeared at Teatro Sociale in Camogli in December 2017. In 2019 it was staged at the VI Fiume Festival in San Donà di Piave, the 53rd Borgio Verezzi Theatre Festival (July 14), Acqui in Palcoscenico, the 56th Cervo International Chamber Music Festival (August 2), and Teatro Garbatella in Rome. Subsequent dates include Cairo Montenotte (2021), Santa Margherita Ligure (2022), Palazzo Tursi in Genoa (2023), Arezzo (2024), Verdi Teatro, Santa Maria Maggiore, the 10th Sea Stories Festival and Teatro Sociale in Camogli (2025), as well as Portofino Days in Rapallo (2026).'
 			],
 			lineup: [
 				'Igor Chierici: narrator',

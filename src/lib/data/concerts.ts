@@ -100,8 +100,44 @@ const curatedConcerts: ConcertItem[] = [
 		withArtists: 'Tom Kirkpatrick, Alberto Benicchi, Simone Cosso, Edoardo Speranza',
 		sourceUrl: 'https://www.countbasie.it/'
 	},
+	{
+		id: 'c-20260327-pianista-rapallo',
+		date: '2026-03-27',
+		year: 2026,
+		title: "La Leggenda del Pianista sull'Oceano (Portofino Days - International Fiction Festival)",
+		venue: 'Excelsior Palace',
+		city: 'Rapallo (GE)',
+		category: 'theatre',
+		withArtists: 'Igor Chierici, Laura Torterolo, Luca Terzolo',
+		sourceUrl:
+			'https://lamialiguria.it/wp-content/uploads/2026/03/2026_Portofino.Days_Programma.PORTOFINO.ITA_LOW_v4.pdf'
+	},
 
 	// 2025
+	{
+		id: 'c-20251231-pianista-camogli',
+		date: '2025-12-31',
+		year: 2025,
+		title: "La Leggenda del Pianista sull'Oceano (La piazza di Primocanale)",
+		venue: 'Teatro Sociale',
+		city: 'Camogli (GE)',
+		category: 'theatre',
+		withArtists: 'Igor Chierici',
+		sourceUrl:
+			'https://www.primocanale.it/attualit%C3%A0/61902-capodanno-primocanale-igor-chierici-teatro-sociale-camogli-novecento-baricco.html'
+	},
+	{
+		id: 'c-20250716-pianista-chiatte',
+		date: '2025-07-16',
+		year: 2025,
+		title: "La Leggenda del Pianista sull'Oceano (10° Sea Stories Festival, 16-18 luglio)",
+		venue: 'Isola delle Chiatte, Porto Antico',
+		city: 'Genova',
+		category: 'theatre',
+		withArtists: 'Igor Chierici, Compagnia Chierici-Cicolella',
+		sourceUrl:
+			'https://portoantico.it/eventi/la-leggenda-del-pianista-sulloceano-per-sea-stories-festival-a-porto-antico-estatespettacolo-2025/'
+	},
 	{
 		id: 'c-20250528-harry-allen',
 		date: '2025-05-28',
@@ -112,6 +148,18 @@ const curatedConcerts: ConcertItem[] = [
 		category: 'festival',
 		withArtists: 'Harry Allen, Simone Faedda, Bruno Brozzu',
 		sourceUrl: 'https://www.motocontrario.it/'
+	},
+	{
+		id: 'c-20250522-pianista-smm',
+		date: '2025-05-22',
+		year: 2025,
+		title: "La Leggenda del Pianista sull'Oceano (VII Rassegna Domus in fabula)",
+		venue: 'Teatro Comunale',
+		city: 'Santa Maria Maggiore (VB)',
+		category: 'theatre',
+		withArtists: 'Igor Chierici, Compagnia Chierici-Cicolella',
+		sourceUrl:
+			'https://santamariamaggiore.info/eventi/spettacolo-teatrale-la-leggenda-del-pianista-sulloceano/'
 	},
 	{
 		id: 'c-20250412-monks-mood',
@@ -136,6 +184,18 @@ const curatedConcerts: ConcertItem[] = [
 		sourceUrl: 'https://www.countbasie.it/'
 	},
 	{
+		id: 'c-20250124-pianista-verdi',
+		date: '2025-01-24',
+		year: 2025,
+		title: "La Leggenda del Pianista sull'Oceano",
+		venue: 'Verdi Teatro (Sestri Ponente)',
+		city: 'Genova',
+		category: 'theatre',
+		withArtists: 'Igor Chierici, Compagnia Chierici-Cicolella',
+		sourceUrl:
+			'https://verditeatro.it/teatro/13-12-24-la-leggenda-del-pianista-sulloceano-igor-chierici/'
+	},
+	{
 		id: 'c-20250116-madame',
 		date: '2025-01-16',
 		year: 2025,
@@ -147,6 +207,17 @@ const curatedConcerts: ConcertItem[] = [
 	},
 
 	// 2024
+	{
+		id: 'c-20241114-pianista-arezzo',
+		date: '2024-11-14',
+		year: 2024,
+		title: "La Leggenda del Pianista sull'Oceano (Stagione Party Time)",
+		venue: 'Teatro Virginian',
+		city: 'Arezzo',
+		category: 'theatre',
+		withArtists: 'Igor Chierici, Compagnia Chierici-Cicolella',
+		sourceUrl: 'https://www.lanazione.it/arezzo/cronaca/teatro-virginian-ce-il-pianista-be65d161'
+	},
 	{
 		id: 'c-20240710-sarzana',
 		date: '2024-07-10',
@@ -214,6 +285,17 @@ const curatedConcerts: ConcertItem[] = [
 	},
 	// 2023
 	{
+		id: 'c-20230702-pianista-tursi',
+		date: '2023-07-02',
+		year: 2023,
+		title: "La Leggenda del Pianista sull'Oceano (I Rolli del Mare / The Ocean Race)",
+		venue: 'Palazzo Tursi',
+		city: 'Genova',
+		category: 'theatre',
+		withArtists: 'Igor Chierici, Compagnia Chierici-Cicolella',
+		sourceUrl: 'https://www.museidigenova.it/it/due-eventi-speciali-i-rolli-del-mare'
+	},
+	{
 		id: 'c-20230430-ijd-dabstep',
 		date: '2023-04-30',
 		year: 2023,
@@ -249,6 +331,18 @@ const curatedConcerts: ConcertItem[] = [
 	},
 
 	// 2022 (CV 2022 + International Jazz Day)
+	{
+		id: 'c-20220831-pianista-smargherita',
+		date: '2022-08-31',
+		year: 2022,
+		title: "La Leggenda del Pianista sull'Oceano",
+		venue: 'Anfiteatro Bindi',
+		city: 'Santa Margherita Ligure (GE)',
+		category: 'theatre',
+		withArtists: 'Igor Chierici, Lauretta Grechi Galeno, Mario Martini, Gianluca Fiorentino',
+		sourceUrl:
+			'https://www.genova24.it/evento/igor-chierici-porta-in-scena-la-storia-de-il-pianista-sulloceano-a-santa-margherita-ligure/'
+	},
 	{
 		id: 'c-20220828-acqui',
 		date: '2022-08-28',
@@ -301,6 +395,21 @@ const curatedConcerts: ConcertItem[] = [
 		category: 'jazz'
 	},
 
+	// 2021
+	{
+		id: 'c-20210605-pianista-cairo',
+		date: '2021-06-05',
+		year: 2021,
+		title: "La Leggenda del Pianista sull'Oceano (doppia replica)",
+		venue: 'Teatro Osvaldo Chebello',
+		city: 'Cairo Montenotte (SV)',
+		category: 'theatre',
+		withArtists:
+			'Igor Chierici, Atlantic Jazz Band (Lauretta Grechi Galeno, Mario Martini, Gianluca Fiorentino, Marco Vecchio)',
+		sourceUrl:
+			'https://www.ivg.it/evento/cairo-montenotte-igor-chierici-e-latlantic-jazz-band-raccontano-la-leggenda-del-pianista-sulloceano/'
+	},
+
 	// 2020 (CV 2022)
 	{
 		id: 'c-202012-primocanale',
@@ -347,16 +456,63 @@ const curatedConcerts: ConcertItem[] = [
 
 	// 2019 (CV 2022)
 	{
+		id: 'c-20191009-pianista-garbatella',
+		date: '2019-10-09',
+		year: 2019,
+		title: "La Leggenda del Pianista sull'Oceano (9-10 ottobre)",
+		venue: 'Teatro Garbatella',
+		city: 'Roma',
+		category: 'theatre',
+		withArtists: 'Igor Chierici, Compagnia Chierici-Cicolella',
+		sourceUrl: 'https://www.rionegarbatella.it/articoli/programmazione-teatro-garbatella-2019-2020'
+	},
+	{
 		id: 'c-20190802-cervo',
 		date: '2019-08-02',
 		year: 2019,
-		title: "La Leggenda del Pianista sull'Oceano (Festival di Cervo / Borgio Verezzi)",
-		venue: 'Piazza dei Corallini',
+		title:
+			"La Leggenda del Pianista sull'Oceano (56° Festival Internazionale di Musica da Camera di Cervo)",
+		venue: 'Chiesa di San Giovanni Battista (Piazza dei Corallini)',
 		city: 'Cervo (IM)',
 		category: 'theatre',
-		withArtists:
-			'Igor Chierici, Marco Vecchio, Mario Martini, Lauretta Galeno, Gianluca Fiorentino',
+		withArtists: 'Igor Chierici, Marco Vecchio, Lauretta Galeno, Gianluca Fiorentino',
 		sourceUrl: 'https://cervofestival.com/'
+	},
+	{
+		id: 'c-20190720-pianista-acqui',
+		date: '2019-07-20',
+		year: 2019,
+		title: "La Leggenda del Pianista sull'Oceano (Acqui in Palcoscenico)",
+		venue: 'Teatro Verdi (Piazza Conciliazione)',
+		city: 'Acqui Terme (AL)',
+		category: 'theatre',
+		withArtists: 'Igor Chierici, Lauretta Grechi Galeno, Mario Martini, Gianluca Fiorentino',
+		sourceUrl: 'https://www.lancorastorico.it/wp-content/uploads/2021/03/ANC20190721_28_h7T8.pdf'
+	},
+	{
+		id: 'c-20190714-pianista-verezzi',
+		date: '2019-07-14',
+		year: 2019,
+		title: "La Leggenda del Pianista sull'Oceano (53° Festival Teatrale di Borgio Verezzi)",
+		venue: "Piazza Sant'Agostino",
+		city: 'Borgio Verezzi (SV)',
+		category: 'theatre',
+		withArtists:
+			'Igor Chierici, Atlantic Jazz Band (Lauretta Grechi Galeno, Mario Martini, Gianluca Fiorentino, Matteo Pinna, Renzo Luise Da Fano, Marco Vecchio)',
+		sourceUrl:
+			'https://www.festivalverezzi.it/5330/cartelloni-anni-passati/53-festival-teatrale-di-borgio-verezzi-programma-completo/'
+	},
+	{
+		id: 'c-20190704-pianista-sandona',
+		date: '2019-07-04',
+		year: 2019,
+		title: "La Leggenda del Pianista sull'Oceano (VI Fiume Festival)",
+		venue: 'Ansa della Piave Vecchia (Chiesanuova)',
+		city: 'San Donà di Piave (VE)',
+		category: 'theatre',
+		withArtists:
+			'Igor Chierici, Lauretta Grechi Galeno, Mario Martini, Gianluca Fiorentino, Marco Vecchio',
+		sourceUrl: 'https://www.museicivici.sandonadipiave.net/eventi/fiume-festival-2019'
 	},
 	{
 		id: 'c-20190627-fresu',
@@ -435,6 +591,18 @@ const curatedConcerts: ConcertItem[] = [
 
 	// 2018 (CV 2022)
 	{
+		id: 'c-20180119-pianista-govi',
+		date: '2018-01-19',
+		year: 2018,
+		title: "La Leggenda del Pianista sull'Oceano",
+		venue: 'Teatro Rina e Gilberto Govi (Bolzaneto)',
+		city: 'Genova',
+		category: 'theatre',
+		withArtists: 'Igor Chierici',
+		sourceUrl:
+			'https://www.mentelocale.it/genova/2134-leggenda-pianista-oceano-spettacolo-igor-chierici-teatro-govi.htm'
+	},
+	{
 		id: 'c-2018-zegna',
 		date: '2018',
 		year: 2018,
@@ -466,6 +634,18 @@ const curatedConcerts: ConcertItem[] = [
 
 	// 2017 (CV 2022)
 	{
+		id: 'c-20171215-pianista-camogli',
+		date: '2017-12-15',
+		year: 2017,
+		title: "La Leggenda del Pianista sull'Oceano",
+		venue: 'Teatro Sociale',
+		city: 'Camogli (GE)',
+		category: 'theatre',
+		withArtists: 'Igor Chierici',
+		sourceUrl:
+			'https://www.comitatogenitorirapallo.com/uploads/4/7/8/5/47856953/nuova_stagione_teatro_sociale_camogli_2017-2018.pdf'
+	},
+	{
 		id: 'c-20170401-gibellini-bombrini',
 		date: '2017-04-01',
 		year: 2017,
@@ -483,7 +663,23 @@ const curatedConcerts: ConcertItem[] = [
 		title: "La Leggenda del Pianista sull'Oceano (Tour Sicilia)",
 		venue: 'Teatri Mobile / ABC (CT), Garibaldi (Giarre), Odeon (Canicattì)',
 		city: 'Sicilia',
-		category: 'theatre'
+		category: 'theatre',
+		withArtists:
+			'Igor Chierici, Marco Vecchio, Luciano Barbarotta, Lauretta Galeno, Gianluca Fiorentino',
+		sourceUrl:
+			'https://www.ilfattoweb.it/2017/11/24/la-leggenda-del-pianista-sulloceano-la-volta-sicilia-applausi-commozione-la-seconda-stagione-teatro-mobile/'
+	},
+	{
+		id: 'c-2017-pianista-arca',
+		date: '2017',
+		year: 2017,
+		title: "La Leggenda del Pianista sull'Oceano (repliche 2017-2018)",
+		venue: "Teatro dell'Arca (Marassi)",
+		city: 'Genova',
+		category: 'theatre',
+		withArtists: 'Igor Chierici',
+		sourceUrl:
+			'https://www.mentelocale.it/genova/2134-leggenda-pianista-oceano-spettacolo-igor-chierici-teatro-govi.htm'
 	},
 	{
 		id: 'c-2017-carlofelice',

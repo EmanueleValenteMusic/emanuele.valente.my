@@ -99,7 +99,7 @@ export const projects: MusicProject[] = [
 			'Spettacolo teatrale tratto da Novecento di Alessandro Baricco, con Igor Chierici e regia di Luca Cicolella.',
 		fullDescription: [
 			"Allestimento teatrale-musicale dal vivo in cui l'Atlantic Jazz Band accompagna la narrazione di Igor Chierici evocando le atmosfere del transatlantico Virginian.",
-			"Nel novembre 2017 lo spettacolo va in scena in Sicilia (Teatro Mobile e Teatro ABC di Catania, Teatro Garibaldi di Giarre, Teatro Odeon di Canicattì). Nel 2019 partecipa al Festival Teatrale di Borgio Verezzi e al Festival Internazionale di Musica da Camera di Cervo (2 agosto 2019, Piazza dei Corallini)."
+			"Nel novembre 2017 va in scena in Sicilia (Teatro Mobile e Teatro ABC di Catania, Teatro Garibaldi di Giarre, Teatro Odeon di Canicattì) e nel dicembre 2017 al Teatro Sociale di Camogli. Nel 2019 partecipa al VI Fiume Festival di San Donà di Piave, al 53° Festival Teatrale di Borgio Verezzi (14 luglio), ad Acqui in Palcoscenico, al 56° Festival Internazionale di Musica da Camera di Cervo (2 agosto) e al Teatro Garbatella di Roma. Seguono repliche a Cairo Montenotte (2021), Santa Margherita Ligure (2022), Palazzo Tursi a Genova (2023), Arezzo (2024), Verdi Teatro, Santa Maria Maggiore, 10° Sea Stories Festival e Teatro Sociale di Camogli (2025), oltre all'appuntamento ai Portofino Days a Rapallo (2026)."
 		],
 		lineup: [
 			'Igor Chierici: voce recitante',
