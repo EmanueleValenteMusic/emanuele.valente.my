@@ -582,7 +582,8 @@ export const enBundle: LocaleBundle = {
 			shortDescription:
 				'Festival, international workshops, and ensemble founded in Isernia, also hosted in Spoleto and Vilnius.',
 			fullDescription: [
-				'Connected to the annual Tetracordo workshops in Isernia (2015-2026), he performed regularly with the Tetracordo Ensemble at the Festival dei Due Mondi in Spoleto (Casa Menotti, 2017 and 2018), Jazz Cellar 11 in Vilnius (Lithuania, 2019), and across editions of the Molise festival.'
+				'Connected to the annual Tetracordo workshops in Isernia (2015-2026), he performed regularly with the Tetracordo Ensemble at the Festival dei Due Mondi in Spoleto (Casa Menotti, 2017 and 2018), Jazz Cellar 11 in Vilnius (Lithuania, 2019), and across editions of the Molise festival.',
+				'Within the association he also took part in the Cross Connection recording project in Paris in 2016 alongside Simone Pace, Giordano Carnevale, and Giorgio Griffa, as well as the We Remember Chet Baker tribute concert in Isernia (December 2021) with Tom Kirkpatrick, Giordano Carnevale, and Luca Santaniello.'
 			],
 			image: {
 				src: './images/projects/tetracordo.jpg',

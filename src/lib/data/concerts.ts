@@ -127,6 +127,29 @@ const curatedConcerts: ConcertItem[] = [
 			'https://www.primocanale.it/attualit%C3%A0/61902-capodanno-primocanale-igor-chierici-teatro-sociale-camogli-novecento-baricco.html'
 	},
 	{
+		id: 'c-20251205-ferraiuolo',
+		date: '2025-12-05',
+		year: 2025,
+		title: 'HAPPY JAZZ: Fausto Ferraiuolo Quartet + Jam Session Jazz',
+		venue: 'Count Basie Jazz Club',
+		city: 'Genova',
+		category: 'jazz',
+		withArtists: 'Fausto Ferraiuolo, Simone Cosso, Giorgio Griffa',
+		sourceUrl:
+			'https://www.genova24.it/evento/happy-jazz-il-fausto-ferraiuolo-quartet-in-concerto-a-genova/'
+	},
+	{
+		id: 'c-20251114-resident-band',
+		date: '2025-11-14',
+		year: 2025,
+		title: 'HAPPY JAZZ: Resident Band + Jam Session Jazz',
+		venue: 'Count Basie Jazz Club',
+		city: 'Genova',
+		category: 'jazz',
+		withArtists: 'Susanna Massetti, Matteo Mannino, Paolo Pezzi, Simone Cosso, Giorgio Griffa',
+		sourceUrl: 'https://www.genova24.it/evento/happy-jazz-concerto-e-jam-session-a-genova/'
+	},
+	{
 		id: 'c-20250716-pianista-chiatte',
 		date: '2025-07-16',
 		year: 2025,
@@ -332,6 +355,18 @@ const curatedConcerts: ConcertItem[] = [
 
 	// 2022 (CV 2022 + International Jazz Day)
 	{
+		id: 'c-20221106-kirkpatrick-sarzana',
+		date: '2022-11-06',
+		year: 2022,
+		title: 'Tom Kirkpatrick Quartet - Jazz ai Fondachi',
+		venue: 'I Fondachi',
+		city: 'Sarzana (SP)',
+		category: 'jazz',
+		withArtists: 'Tom Kirkpatrick, Alberto Benicchi, Giorgio Griffa',
+		sourceUrl:
+			'https://www.cittadellaspezia.com/2022/11/03/jazz-ai-fondachi-con-tom-kirkpatrick-469666/'
+	},
+	{
 		id: 'c-20220831-pianista-smargherita',
 		date: '2022-08-31',
 		year: 2022,
@@ -372,7 +407,9 @@ const curatedConcerts: ConcertItem[] = [
 		venue: 'Count Basie Jazz Club',
 		city: 'Genova',
 		category: 'festival',
-		sourceUrl: 'https://www.countbasie.it/'
+		withArtists: 'Susanna Massetti, Simone Dabusti, Simone Cosso, Giorgio Griffa',
+		sourceUrl:
+			'https://jazzday.com/listing/international-jazz-evening-centro-jazz-ensemble-ospiti-a-sorpresa/'
 	},
 	{
 		id: 'c-20220311-ev4et',
@@ -397,6 +434,17 @@ const curatedConcerts: ConcertItem[] = [
 
 	// 2021
 	{
+		id: 'c-20211226-chet-baker-isernia',
+		date: '2021-12-26',
+		year: 2021,
+		title: 'We Remember Chet Baker (40° anniversario del concerto a Isernia)',
+		venue: 'Palazzo De Lellis-Petrecca / Spazio Arte Petrecca',
+		city: 'Isernia',
+		category: 'jazz',
+		withArtists: 'Tom Kirkpatrick, Giordano Carnevale, Luca Santaniello',
+		sourceUrl: 'https://www.innerwheel.it/club/iwc186/eventi/?anno=2021&id=35505&page=1'
+	},
+	{
 		id: 'c-20210605-pianista-cairo',
 		date: '2021-06-05',
 		year: 2021,
@@ -413,13 +461,15 @@ const curatedConcerts: ConcertItem[] = [
 	// 2020 (CV 2022)
 	{
 		id: 'c-202012-primocanale',
-		date: '2020-12',
+		date: '2020-12-16',
 		year: 2020,
 		title: 'Mila Ogliastro & The Trio - Viaggio in Liguria (TV)',
 		venue: 'Primocanale',
 		city: 'Genova',
 		category: 'jazz',
-		sourceUrl: 'https://www.primocanale.it/'
+		withArtists: 'Mila Ogliastro, Simone Cosso, Giorgio Griffa',
+		sourceUrl:
+			'https://www.primocanale.it/archivio-news/225889-viaggio-in-liguria-con-le-bellezze-del-fai-e-dalle-22-le-note-del-jazz.html'
 	},
 	{
 		id: 'c-20200917-pozza-pavia',
@@ -549,6 +599,17 @@ const curatedConcerts: ConcertItem[] = [
 		sourceUrl: 'https://www.countbasie.it/'
 	},
 	{
+		id: 'c-20190207-pozza-trio',
+		date: '2019-02-07',
+		year: 2019,
+		title: 'HAPPY JAZZ: Andrea Pozza Trio + Jam Session Jazz',
+		venue: 'Count Basie Jazz Club',
+		city: 'Genova',
+		category: 'jazz',
+		withArtists: 'Andrea Pozza, Giorgio Griffa',
+		sourceUrl: 'https://www.visitgenoa.it/it/7-febbraio-happy-jazz-con-andrea-pozza-e-jam-session'
+	},
+	{
 		id: 'c-2019-vilnius',
 		date: '2019',
 		year: 2019,
@@ -623,13 +684,14 @@ const curatedConcerts: ConcertItem[] = [
 	},
 	{
 		id: 'c-2018-spoleto',
-		date: '2018',
+		date: '2018-07-14',
 		year: 2018,
-		title: 'Tetracordo Ensemble - Festival dei Due Mondi',
+		title: 'Tetracordo Jazz Summit - Festival dei Due Mondi',
 		venue: 'Casa Menotti',
 		city: 'Spoleto (PG)',
 		category: 'festival',
-		sourceUrl: 'https://www.festivaldispoleto.com/'
+		withArtists: 'Giordano Carnevale, Simone Pace, Giorgio Griffa',
+		sourceUrl: 'https://www.festivaldispoleto.com/en/event/musica-da-casa-menotti-e'
 	},
 
 	// 2017 (CV 2022)
@@ -646,6 +708,18 @@ const curatedConcerts: ConcertItem[] = [
 			'https://www.comitatogenitorirapallo.com/uploads/4/7/8/5/47856953/nuova_stagione_teatro_sociale_camogli_2017-2018.pdf'
 	},
 	{
+		id: 'c-20170430-unesco-jazz',
+		date: '2017-04-30',
+		year: 2017,
+		title:
+			'Giornata Internazionale UNESCO del Jazz (Maratona Jazz) - Terzolo / Salcuni / Valente / Griffa Quartet',
+		venue: 'Palazzo Ducale - Sala del Munizioniere',
+		city: 'Genova',
+		category: 'festival',
+		withArtists: 'Luca Terzolo, Gianluca Salcuni, Giorgio Griffa',
+		sourceUrl: 'https://www2.comune.genova.it/content/la-giornata-internazionale-unesco-del-jazz'
+	},
+	{
 		id: 'c-20170401-gibellini-bombrini',
 		date: '2017-04-01',
 		year: 2017,
@@ -655,6 +729,17 @@ const curatedConcerts: ConcertItem[] = [
 		category: 'festival',
 		withArtists: 'Sandro Gibellini, Stefano Riggi, Giorgio Griffa',
 		sourceUrl: 'https://www.percornigliano.it/'
+	},
+	{
+		id: 'c-20170325-wonderland-smargherita',
+		date: '2017-03-25',
+		year: 2017,
+		title: 'Riggi / Gibellini Quartet - Jazz in Wonderland',
+		venue: 'Circolo Arci Orchidea',
+		city: 'Santa Margherita Ligure (GE)',
+		category: 'jazz',
+		withArtists: 'Stefano Riggi, Sandro Gibellini, Giorgio Griffa',
+		sourceUrl: 'https://livesanta.it/en/itjazz-in-the-wonderland-at-the-arci-in-santa/'
 	},
 	{
 		id: 'c-2017-sicilia',
@@ -713,13 +798,14 @@ const curatedConcerts: ConcertItem[] = [
 	},
 	{
 		id: 'c-2017-spoleto',
-		date: '2017',
+		date: '2017-07-10',
 		year: 2017,
-		title: 'Tetracordo Ensemble - Festival dei Due Mondi',
+		title: 'Tetracordo Jazz Summit - Festival dei Due Mondi',
 		venue: 'Casa Menotti',
 		city: 'Spoleto (PG)',
 		category: 'festival',
-		sourceUrl: 'https://www.festivaldispoleto.com/'
+		withArtists: 'Giordano Carnevale, Simone Pace, Giorgio Griffa, Giuseppe Spedino Moffa',
+		sourceUrl: 'https://www.casamenotti.it/event/concerto-tetracordo-jazz-summit/'
 	},
 	{
 		id: 'c-2017-negri',
@@ -793,6 +879,18 @@ const curatedConcerts: ConcertItem[] = [
 	},
 
 	// 2015 (CV 2022)
+	{
+		id: 'c-201506-golfo-pianisti',
+		date: '2015-06',
+		year: 2015,
+		title: 'Il Golfo dei Pianisti - Paganini Collective Trio',
+		venue: 'Piazza Caprera',
+		city: 'Santa Margherita Ligure (GE)',
+		category: 'festival',
+		withArtists: 'Marco Borella, Giorgio Griffa',
+		sourceUrl:
+			'https://www.primocanale.it/archivio-news/156814-il-golfo-dei-pianisti-la-prima-rassegna-jazz-che-valorizza-il-made-in-liguria.html'
+	},
 	{
 		id: 'c-2015-zurzolo',
 		date: '2015',

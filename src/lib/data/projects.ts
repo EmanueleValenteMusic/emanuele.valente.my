@@ -266,7 +266,8 @@ export const projects: MusicProject[] = [
 		shortDescription:
 			'Festival, seminari internazionali ed ensemble nato a Isernia, ospitato anche a Spoleto e Vilnius.',
 		fullDescription: [
-			'Legato ai workshop annuali del Tetracordo di Isernia (2015-2026), ha suonato stabilmente nel Tetracordo Ensemble partecipando al Festival dei Due Mondi di Spoleto (Casa Menotti, 2017 e 2018), al club Jazz Cellar 11 di Vilnius (Lituania, 2019) e alle edizioni del festival molisano.'
+			'Legato ai workshop annuali del Tetracordo di Isernia (2015-2026), ha suonato stabilmente nel Tetracordo Ensemble partecipando al Festival dei Due Mondi di Spoleto (Casa Menotti, 2017 e 2018), al club Jazz Cellar 11 di Vilnius (Lituania, 2019) e alle edizioni del festival molisano.',
+			"Nell'ambito dell'associazione ha inoltre preso parte al progetto discografico Cross Connection registrato a Parigi nel 2016 con Simone Pace, Giordano Carnevale e Giorgio Griffa e al concerto tributo We Remember Chet Baker a Isernia (dicembre 2021) con Tom Kirkpatrick, Giordano Carnevale e Luca Santaniello."
 		],
 		image: {
 			src: './images/projects/tetracordo.jpg',
