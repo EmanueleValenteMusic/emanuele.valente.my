@@ -62,4 +62,15 @@ describe('i18n bundles', () => {
 			expect(p.startsWith('./'), p).toBe(true);
 		}
 	});
+
+	it('wires localized CV PDFs consistently in IT and EN bundles', () => {
+		expect(itBundle.profile.cvPdfUrl).toBe('./cv/CV_Emanuele_Valente_2026.pdf');
+		expect(enBundle.profile.cvPdfUrl).toBe('./cv/CV_Emanuele_Valente_2026_EN.pdf');
+		expect(itBundle.contactLinks.find((c) => c.id === 'cl-cv')?.href).toBe(
+			itBundle.profile.cvPdfUrl
+		);
+		expect(enBundle.contactLinks.find((c) => c.id === 'cl-cv')?.href).toBe(
+			enBundle.profile.cvPdfUrl
+		);
+	});
 });

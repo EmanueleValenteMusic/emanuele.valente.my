@@ -75,6 +75,9 @@
 							{/if}
 						</div>
 						<div class="edu-meta muted">{ws.faculty.join(', ')}</div>
+						{#if ws.note}
+							<div class="edu-note muted">{ws.note}</div>
+						{/if}
 					</div>
 					<span class="edu-loc muted">{ws.location}</span>
 				</li>

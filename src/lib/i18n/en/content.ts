@@ -16,7 +16,7 @@ export const enBundle: LocaleBundle = {
 		portraitSrc: './images/portrait/emanuele-gate.jpg',
 		portraitAlt: 'Emanuele Valente playing double bass live',
 		lastUpdated: '2026-12-26',
-		cvPdfUrl: './cv/CV_Emanuele_Valente_2026.pdf',
+		cvPdfUrl: './cv/CV_Emanuele_Valente_2026_EN.pdf',
 		quickLinks: [
 			{ label: 'YT', url: 'https://www.youtube.com/@EmanueleValente' },
 			{ label: 'IG', url: 'https://www.instagram.com/melevalente/' },
@@ -110,7 +110,7 @@ export const enBundle: LocaleBundle = {
 			id: 'ws-tetracordo',
 			period: '2015-2026',
 			name: 'Tetracordo',
-			location: 'Isernia',
+			location: "Isernia · Sant'Agapito",
 			url: 'https://www.tetracordojazz.org/home',
 			faculty: [
 				'Ari Roland',
@@ -122,8 +122,13 @@ export const enBundle: LocaleBundle = {
 				'Chris Byars',
 				'Joe Farnsworth',
 				'Antonio Ciacca',
-				'Vahagn Hayrapetyan'
-			]
+				'Vahagn Hayrapetyan',
+				'John Mosca',
+				'Yaala Ballin',
+				'Michael Supnick',
+				'Stéphane Delplace'
+			],
+			note: 'Student in the 2015-2019 editions; since 2020 board member, collaborator in organizing the seminars, and workshop assistant.'
 		},
 		{
 			id: 'ws-barry-harris',
@@ -578,12 +583,13 @@ export const enBundle: LocaleBundle = {
 			title: 'Il Tetracordo Jazz Festival & Ensemble',
 			period: '2015-present',
 			category: 'festival',
-			role: 'Double bass',
+			role: 'Double bass · Board member & workshop organization (since 2020)',
 			shortDescription:
-				'Festival, international workshops, and ensemble founded in Isernia, also hosted in Spoleto and Vilnius.',
+				"Festival, international workshops, and ensemble between Sant'Agapito and Isernia, also hosted in Spoleto and Vilnius. Board member since 2020.",
 			fullDescription: [
-				'Connected to the annual Tetracordo workshops in Isernia (2015-2026), he performed regularly with the Tetracordo Ensemble at the Festival dei Due Mondi in Spoleto (Casa Menotti, 2017 and 2018), Jazz Cellar 11 in Vilnius (Lithuania, 2019), and across editions of the Molise festival.',
-				'Within the association he also took part in the Cross Connection recording project in Paris in 2016 alongside Simone Pace, Giordano Carnevale, and Giorgio Griffa, as well as the We Remember Chet Baker tribute concert in Isernia (December 2021) with Tom Kirkpatrick, Giordano Carnevale, and Luca Santaniello.'
+				"Has taken part in every edition of Il Tetracordo between Sant'Agapito and Isernia from 2015 to 2026: as a student in the international workshops through 2019 (with faculty including Ari Roland, Chris Byars, Tom Kirkpatrick, John Mosca, Pasquale and Luigi Grasso, Yaala Ballin, Antonio Ciacca, and Joe Farnsworth), and since 2020 as a board member, collaborator in organizing the seminars, and workshop assistant.",
+				'With the Tetracordo Ensemble he has performed across the Molise festival editions (Piazza Celestino V, Palazzo Laurelli, Palazzo Petrecca, Cloister of Palazzo San Francesco, National Museum of Santa Maria delle Monache, Auditorium 10 Settembre 1943), at the Festival dei Due Mondi in Spoleto (Casa Menotti, 2017 and 2018), and at Jazz Cellar 11 in Vilnius (Lithuania, 2019).',
+				'Within the association he also took part in the Cross Connection recording project in Paris in 2016 alongside Simone Pace, Giordano Carnevale, and Giorgio Griffa, the We Remember Chet Baker tribute concert in Isernia (December 2021), and the La Forma della Memoria improvisation concert (December 2026).'
 			],
 			image: {
 				src: './images/projects/tetracordo.jpg',
@@ -764,8 +770,8 @@ export const enBundle: LocaleBundle = {
 		{
 			id: 'cl-cv',
 			label: 'Curriculum Vitae (PDF)',
-			value: 'CV_Emanuele_Valente_2026.pdf',
-			href: './cv/CV_Emanuele_Valente_2026.pdf',
+			value: 'CV_Emanuele_Valente_2026_EN.pdf',
+			href: './cv/CV_Emanuele_Valente_2026_EN.pdf',
 			kind: 'document'
 		},
 		{

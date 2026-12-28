@@ -36,6 +36,17 @@ const curatedConcerts: ConcertItem[] = [
 		sourceUrl: 'https://www.louisianajazzclub.it/'
 	},
 	{
+		id: 'c-20261113-tetracordo-isernia',
+		date: '2026-11-13',
+		year: 2026,
+		title: 'Tetracordo Festival - XIII Edizione (Premio Giuseppe Pettine)',
+		venue: 'Auditorium Palazzo Vescovile / Palazzo Petrecca',
+		city: 'Isernia',
+		category: 'festival',
+		note: '13-15 novembre 2026 · Direttivo e organizzazione',
+		sourceUrl: 'https://www.tetracordojazz.org/festival-2026'
+	},
+	{
 		id: 'c-20261010-braila',
 		date: '2026-10-10',
 		year: 2026,
@@ -150,6 +161,17 @@ const curatedConcerts: ConcertItem[] = [
 		sourceUrl: 'https://www.genova24.it/evento/happy-jazz-concerto-e-jam-session-a-genova/'
 	},
 	{
+		id: 'c-20250912-tetracordo-isernia',
+		date: '2025-09-12',
+		year: 2025,
+		title: "Festival dell'Accademia Tetracordo - XII Edizione",
+		venue: 'Palazzo Petrecca / Centro storico',
+		city: 'Isernia',
+		category: 'festival',
+		note: '12-14 settembre 2025 · Direttivo e organizzazione',
+		sourceUrl: 'https://www.tetracordojazz.org/home'
+	},
+	{
 		id: 'c-20250716-pianista-chiatte',
 		date: '2025-07-16',
 		year: 2025,
@@ -242,6 +264,19 @@ const curatedConcerts: ConcertItem[] = [
 		sourceUrl: 'https://www.lanazione.it/arezzo/cronaca/teatro-virginian-ce-il-pianista-be65d161'
 	},
 	{
+		id: 'c-20240906-tetracordo-isernia',
+		date: '2024-09-06',
+		year: 2024,
+		title: "Festival dell'Accademia Tetracordo - XI Edizione",
+		venue: 'Chiostro Palazzo San Francesco / Biblioteca Comunale',
+		city: 'Isernia',
+		category: 'festival',
+		withArtists: 'Tom Kirkpatrick, Tetracordo Ensemble',
+		note: '6-10 settembre 2024 · Direttivo e assistente workshop',
+		sourceUrl:
+			'https://www.molisenetwork.net/2024/08/30/isernia-festival-dellaccademia-tetracordo-programma/'
+	},
+	{
 		id: 'c-20240710-sarzana',
 		date: '2024-07-10',
 		year: 2024,
@@ -308,6 +343,19 @@ const curatedConcerts: ConcertItem[] = [
 	},
 	// 2023
 	{
+		id: 'c-20230907-tetracordo-isernia',
+		date: '2023-09-07',
+		year: 2023,
+		title: 'Tetracordo Jazz & Wine Festival - X Edizione',
+		venue: 'Chiostro Palazzo San Francesco / Spazio Arte Petrecca',
+		city: 'Isernia',
+		category: 'festival',
+		withArtists: 'Ari Roland, Chris Byars Original Sextet, Stéphane Delplace',
+		note: '7-10 settembre 2023 · Direttivo e assistente workshop',
+		sourceUrl:
+			'https://www.amolivenews.it/2023/09/06/tetracordo-jazz-workshop-festival-a-isernia-compie-dieci-anni-domani-e-fino-al-10-settembre-musica-degustazioni-e-workhop/'
+	},
+	{
 		id: 'c-20230702-pianista-tursi',
 		date: '2023-07-02',
 		year: 2023,
@@ -365,6 +413,17 @@ const curatedConcerts: ConcertItem[] = [
 		withArtists: 'Tom Kirkpatrick, Alberto Benicchi, Giorgio Griffa',
 		sourceUrl:
 			'https://www.cittadellaspezia.com/2022/11/03/jazz-ai-fondachi-con-tom-kirkpatrick-469666/'
+	},
+	{
+		id: 'c-20220908-tetracordo-isernia',
+		date: '2022-09-08',
+		year: 2022,
+		title: 'Tetracordo International Jazz Festival 2022',
+		venue: 'Chiostro Palazzo San Francesco',
+		city: 'Isernia',
+		category: 'festival',
+		note: '8-11 settembre 2022 · Direttivo e assistente workshop',
+		sourceUrl: 'https://www.innerwheel.it/club/iwc186/eventi/?anno=2022&id=38046&page=1'
 	},
 	{
 		id: 'c-20220831-pianista-smargherita',
@@ -443,6 +502,19 @@ const curatedConcerts: ConcertItem[] = [
 		category: 'jazz',
 		withArtists: 'Tom Kirkpatrick, Giordano Carnevale, Luca Santaniello',
 		sourceUrl: 'https://www.innerwheel.it/club/iwc186/eventi/?anno=2021&id=35505&page=1'
+	},
+	{
+		id: 'c-20210911-tetracordo-isernia',
+		date: '2021-09-11',
+		year: 2021,
+		title: 'Tetracordo Jazz Summit - VII Edizione',
+		venue: 'Chiostro Palazzo San Francesco',
+		city: 'Isernia',
+		category: 'festival',
+		withArtists: 'Michael Supnick, Tetracordo Ensemble',
+		note: 'Direttivo e assistente workshop',
+		sourceUrl:
+			'https://www.molisenews24.it/tetracordo-summit-chiostro-palazzo-san-francesco-11-settembre-2021-64329.html'
 	},
 	{
 		id: 'c-20210605-pianista-cairo',
@@ -563,6 +635,17 @@ const curatedConcerts: ConcertItem[] = [
 		withArtists:
 			'Igor Chierici, Lauretta Grechi Galeno, Mario Martini, Gianluca Fiorentino, Marco Vecchio',
 		sourceUrl: 'https://www.museicivici.sandonadipiave.net/eventi/fiume-festival-2019'
+	},
+	{
+		id: 'c-201907-tetracordo-isernia',
+		date: '2019-07',
+		year: 2019,
+		title: 'Tetracordo Summit 2019 - VI Edizione',
+		venue: 'Museo Nazionale di Santa Maria delle Monache',
+		city: 'Isernia',
+		category: 'festival',
+		withArtists: 'Ari Roland, Chris Byars, Tom Kirkpatrick, Joe Farnsworth, Vahagn Hayrapetyan',
+		sourceUrl: 'https://www.tetracordojazz.org/home'
 	},
 	{
 		id: 'c-20190627-fresu',
@@ -693,6 +776,19 @@ const curatedConcerts: ConcertItem[] = [
 		withArtists: 'Giordano Carnevale, Simone Pace, Giorgio Griffa',
 		sourceUrl: 'https://www.festivaldispoleto.com/en/event/musica-da-casa-menotti-e'
 	},
+	{
+		id: 'c-20180718-tetracordo-isernia',
+		date: '2018-07-18',
+		year: 2018,
+		title: 'Tetracordo Molise Summit - V Edizione',
+		venue: 'Palazzo Petrecca / Museo Nazionale Santa Maria delle Monache',
+		city: 'Isernia',
+		category: 'festival',
+		withArtists: 'Ari Roland, Yaala Ballin, Stéphane Delplace',
+		note: '18-22 luglio 2018',
+		sourceUrl:
+			'https://www.teleaesse.it/eventi/isernia-tetracordo-molise-summit-4-giorni-di-musica-concerti-workshop-e-formazione/'
+	},
 
 	// 2017 (CV 2022)
 	{
@@ -808,6 +904,19 @@ const curatedConcerts: ConcertItem[] = [
 		sourceUrl: 'https://www.casamenotti.it/event/concerto-tetracordo-jazz-summit/'
 	},
 	{
+		id: 'c-20170713-tetracordo-isernia',
+		date: '2017-07-13',
+		year: 2017,
+		title: 'Tetracordo International Music Festival - IV Edizione',
+		venue: 'Centro storico',
+		city: 'Isernia',
+		category: 'festival',
+		withArtists: 'Molise International Big Band dir. Antonio Ciacca',
+		note: '13-16 luglio 2017',
+		sourceUrl:
+			'https://www.restoalsud.it/in-evidenza/tetracordo-international-music-festival-quattro-giorni-eventi-isernia-dal-13-al-16-luglio/'
+	},
+	{
 		id: 'c-2017-negri',
 		date: '2017',
 		year: 2017,
@@ -819,6 +928,17 @@ const curatedConcerts: ConcertItem[] = [
 	},
 
 	// 2016 (CV 2022)
+	{
+		id: 'c-201607-tetracordo-isernia',
+		date: '2016-07',
+		year: 2016,
+		title: 'Tetracordo International Jazz Festival - III Edizione (House Concerts)',
+		venue: 'Palazzo Laurelli / Palazzo Petrecca',
+		city: 'Isernia',
+		category: 'festival',
+		withArtists: 'Ari Roland, Chris Byars, Yaala Ballin, Pasquale e Luigi Grasso, Keith Balla',
+		sourceUrl: 'https://www.molisenetwork.net/2016/07/16/musica-tetracordo-jazz-festival-si-parte/'
+	},
 	{
 		id: 'c-20160312-paganini-collective',
 		date: '2016-03-12',
@@ -879,6 +999,18 @@ const curatedConcerts: ConcertItem[] = [
 	},
 
 	// 2015 (CV 2022)
+	{
+		id: 'c-20150723-tetracordo-santagapito',
+		date: '2015-07-23',
+		year: 2015,
+		title: 'Tetracordo Jazz Workshop & Festival - II Edizione',
+		venue: "Sant'Agapito / Piazza Celestino V",
+		city: "Sant'Agapito · Isernia",
+		category: 'festival',
+		note: '23-26 luglio 2015',
+		sourceUrl:
+			'https://colibrimagazine.it/cultura-e-spettacolo/a-santagapito-seminario-internazionale-sul-jazz/'
+	},
 	{
 		id: 'c-201506-golfo-pianisti',
 		date: '2015-06',

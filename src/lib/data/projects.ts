@@ -262,12 +262,13 @@ export const projects: MusicProject[] = [
 		title: 'Il Tetracordo Jazz Festival & Ensemble',
 		period: '2015-oggi',
 		category: 'festival',
-		role: 'Contrabbasso',
+		role: 'Contrabbasso · Direttivo e organizzazione seminari (dal 2020)',
 		shortDescription:
-			'Festival, seminari internazionali ed ensemble nato a Isernia, ospitato anche a Spoleto e Vilnius.',
+			"Festival, seminari internazionali ed ensemble tra Sant'Agapito e Isernia, ospitato anche a Spoleto e Vilnius. Nel direttivo dal 2020.",
 		fullDescription: [
-			'Legato ai workshop annuali del Tetracordo di Isernia (2015-2026), ha suonato stabilmente nel Tetracordo Ensemble partecipando al Festival dei Due Mondi di Spoleto (Casa Menotti, 2017 e 2018), al club Jazz Cellar 11 di Vilnius (Lituania, 2019) e alle edizioni del festival molisano.',
-			"Nell'ambito dell'associazione ha inoltre preso parte al progetto discografico Cross Connection registrato a Parigi nel 2016 con Simone Pace, Giordano Carnevale e Giorgio Griffa e al concerto tributo We Remember Chet Baker a Isernia (dicembre 2021) con Tom Kirkpatrick, Giordano Carnevale e Luca Santaniello."
+			"Partecipa a tutte le edizioni del Tetracordo tra Sant'Agapito e Isernia dal 2015 al 2026: come studente nei workshop internazionali fino al 2019 (con docenti quali Ari Roland, Chris Byars, Tom Kirkpatrick, John Mosca, Pasquale e Luigi Grasso, Yaala Ballin, Antonio Ciacca e Joe Farnsworth), e dal 2020 nel direttivo come collaboratore nella realizzazione dei seminari e assistente durante i workshop.",
+			'Con il Tetracordo Ensemble ha suonato nelle edizioni molisane del festival (Piazza Celestino V, Palazzo Laurelli, Palazzo Petrecca, Chiostro di Palazzo San Francesco, Museo Nazionale di Santa Maria delle Monache, Auditorium 10 Settembre 1943), al Festival dei Due Mondi di Spoleto (Casa Menotti, 2017 e 2018) e al club Jazz Cellar 11 di Vilnius (Lituania, 2019).',
+			"Nell'ambito dell'associazione ha inoltre preso parte al progetto discografico Cross Connection registrato a Parigi nel 2016 con Simone Pace, Giordano Carnevale e Giorgio Griffa, al concerto tributo We Remember Chet Baker (dicembre 2021) e al concerto di improvvisazioni La Forma della Memoria (dicembre 2026)."
 		],
 		image: {
 			src: './images/projects/tetracordo.jpg',

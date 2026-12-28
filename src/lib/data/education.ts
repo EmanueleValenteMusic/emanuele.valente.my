@@ -60,7 +60,7 @@ export const workshops: WorkshopItem[] = [
 		id: 'ws-tetracordo',
 		period: '2015-2026',
 		name: 'Tetracordo',
-		location: 'Isernia',
+		location: "Isernia · Sant'Agapito",
 		url: 'https://www.tetracordojazz.org/home',
 		faculty: [
 			'Ari Roland',
@@ -72,8 +72,13 @@ export const workshops: WorkshopItem[] = [
 			'Chris Byars',
 			'Joe Farnsworth',
 			'Antonio Ciacca',
-			'Vahagn Hayrapetyan'
-		]
+			'Vahagn Hayrapetyan',
+			'John Mosca',
+			'Yaala Ballin',
+			'Michael Supnick',
+			'Stéphane Delplace'
+		],
+		note: 'Studente nelle edizioni 2015-2019; dal 2020 nel direttivo come collaboratore nella realizzazione dei seminari e assistente durante i workshop.'
 	},
 	{
 		id: 'ws-barry-harris',

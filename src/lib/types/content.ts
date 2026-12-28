@@ -65,6 +65,7 @@ export type WorkshopItem = {
 	location: string;
 	url?: string;
 	faculty: string[];
+	note?: string;
 };
 
 export type TeachingCategory = 'public-school' | 'music-school' | 'private';
