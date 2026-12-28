@@ -258,14 +258,22 @@
 		transition: transform var(--dur-base) var(--ease-out-expo);
 	}
 
-	.live-card:hover,
 	.live-card:focus-visible {
 		border-color: var(--accent);
 	}
 
-	.live-card:hover img,
 	.live-card:focus-visible img {
 		transform: scale(1.04);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.live-card:hover {
+			border-color: var(--accent);
+		}
+
+		.live-card:hover img {
+			transform: scale(1.04);
+		}
 	}
 
 	.live-more {
@@ -331,6 +339,12 @@
 	.search-input:focus {
 		border-color: var(--accent);
 		outline: none;
+	}
+
+	@media (pointer: coarse) {
+		.search-input {
+			font-size: 16px;
+		}
 	}
 
 	.empty {

@@ -57,13 +57,21 @@
 		transition: transform var(--dur-base) var(--ease-out-expo);
 	}
 
-	.photo-trigger:hover,
 	.photo-trigger:focus-visible {
 		border-color: var(--accent);
 	}
 
-	.photo-trigger:hover img,
 	.photo-trigger:focus-visible img {
 		transform: scale(1.02);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.photo-trigger:hover {
+			border-color: var(--accent);
+		}
+
+		.photo-trigger:hover img {
+			transform: scale(1.02);
+		}
 	}
 </style>

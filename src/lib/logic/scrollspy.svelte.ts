@@ -35,10 +35,11 @@ export function createScrollSpy(ids: SectionId[]) {
 		if (elements.length === 0) return () => {};
 
 		let rafId: number | null = null;
+		let isPinching = false;
 
 		const updateActive = () => {
 			rafId = null;
-			if (locked) return;
+			if (locked || isPinching) return;
 			const marker = window.innerHeight * 0.35;
 			let current = elements[0]?.id as SectionId | undefined;
 			for (const el of elements) {
@@ -58,6 +59,7 @@ export function createScrollSpy(ids: SectionId[]) {
 		latestUpdate = updateActive;
 
 		const onScroll = () => {
+			if (isPinching) return;
 			if (locked) {
 				if (fallbackTimer !== null) {
 					window.clearTimeout(fallbackTimer);
@@ -76,16 +78,34 @@ export function createScrollSpy(ids: SectionId[]) {
 			if (locked) unlock(false);
 		};
 
-		const onUserScrollIntent = () => {
+		const onWheel = () => {
 			if (locked) unlock(false);
+		};
+
+		const onTouchStart = (e: TouchEvent) => {
+			if (e.touches.length > 1) {
+				isPinching = true;
+			}
+			if (locked) unlock(false);
+		};
+
+		const onTouchEnd = (e: TouchEvent) => {
+			if (isPinching && e.touches.length <= 1) {
+				isPinching = false;
+				if (!locked && rafId === null) {
+					rafId = window.requestAnimationFrame(updateActive);
+				}
+			}
 		};
 
 		updateActive();
 		window.addEventListener('scroll', onScroll, { passive: true });
 		window.addEventListener('resize', onScroll, { passive: true });
 		window.addEventListener('scrollend', onScrollEnd, { passive: true });
-		window.addEventListener('wheel', onUserScrollIntent, { passive: true });
-		window.addEventListener('touchstart', onUserScrollIntent, { passive: true });
+		window.addEventListener('wheel', onWheel, { passive: true });
+		window.addEventListener('touchstart', onTouchStart, { passive: true });
+		window.addEventListener('touchend', onTouchEnd, { passive: true });
+		window.addEventListener('touchcancel', onTouchEnd, { passive: true });
 
 		return () => {
 			if (rafId !== null) window.cancelAnimationFrame(rafId);
@@ -94,8 +114,10 @@ export function createScrollSpy(ids: SectionId[]) {
 			window.removeEventListener('scroll', onScroll);
 			window.removeEventListener('resize', onScroll);
 			window.removeEventListener('scrollend', onScrollEnd);
-			window.removeEventListener('wheel', onUserScrollIntent);
-			window.removeEventListener('touchstart', onUserScrollIntent);
+			window.removeEventListener('wheel', onWheel);
+			window.removeEventListener('touchstart', onTouchStart);
+			window.removeEventListener('touchend', onTouchEnd);
+			window.removeEventListener('touchcancel', onTouchEnd);
 		};
 	}
 

@@ -115,15 +115,15 @@
 			grid-template-columns: 118px 1fr auto;
 			align-items: baseline;
 		}
+
+		.edu-loc {
+			white-space: nowrap;
+		}
 	}
 
 	.edu-period,
 	.edu-loc {
 		font-size: var(--text-xs);
-	}
-
-	.edu-loc {
-		white-space: nowrap;
 	}
 
 	.edu-title {

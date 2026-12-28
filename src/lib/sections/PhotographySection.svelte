@@ -203,19 +203,30 @@
 		transition: transform var(--dur-base) var(--ease-out-expo);
 	}
 
-	.photo-card:hover .photo-frame img,
 	.photo-card:focus-visible .photo-frame img {
 		transform: scale(1.03);
 	}
 
-	.photo-card:hover .photo-frame,
 	.photo-card:focus-visible .photo-frame {
 		border-color: var(--accent);
 	}
 
-	.photo-card:hover .photo-num,
 	.photo-card:focus-visible .photo-num {
 		color: var(--accent);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.photo-card:hover .photo-frame img {
+			transform: scale(1.03);
+		}
+
+		.photo-card:hover .photo-frame {
+			border-color: var(--accent);
+		}
+
+		.photo-card:hover .photo-num {
+			color: var(--accent);
+		}
 	}
 
 	.photo-num {

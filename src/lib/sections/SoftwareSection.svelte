@@ -185,12 +185,21 @@
 		transition: transform var(--dur-base) var(--ease-out-expo);
 	}
 
-	.sw-shot:hover,
 	.sw-shot:focus-visible {
 		border-color: var(--accent);
 	}
 
-	.sw-shot:hover img {
+	.sw-shot:focus-visible img {
 		transform: scale(1.025);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.sw-shot:hover {
+			border-color: var(--accent);
+		}
+
+		.sw-shot:hover img {
+			transform: scale(1.025);
+		}
 	}
 </style>

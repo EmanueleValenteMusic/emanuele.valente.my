@@ -137,7 +137,7 @@
 	.floating-bar {
 		position: fixed;
 		left: var(--page-px);
-		bottom: var(--s-4);
+		bottom: max(var(--s-4), env(safe-area-inset-bottom));
 		z-index: var(--z-floating);
 		display: inline-flex;
 		align-items: center;
@@ -146,16 +146,23 @@
 		border-radius: 999px;
 		border: 1px solid var(--border);
 		background: var(--bg-translucent);
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
 		font-size: var(--text-xs);
 		max-width: calc(100vw - var(--page-px) * 2);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.floating-bar {
+			backdrop-filter: blur(8px);
+			-webkit-backdrop-filter: blur(8px);
+		}
 	}
 
 	.bar-btn {
 		display: inline-flex;
 		align-items: center;
+		padding: 4px 5px;
 		color: var(--ink-muted);
+		-webkit-tap-highlight-color: transparent;
 		transition: color var(--dur-fast) var(--ease-editorial);
 	}
 
@@ -211,9 +218,12 @@
 	.mobile-drawer {
 		position: fixed;
 		left: var(--page-px);
-		bottom: 62px;
+		bottom: calc(62px + env(safe-area-inset-bottom));
 		z-index: var(--z-drawer);
 		min-width: 220px;
+		max-height: calc(100dvh - 100px);
+		overflow-y: auto;
+		overscroll-behavior: contain;
 		padding: var(--s-2);
 		border: 1px solid var(--border-strong);
 		background: var(--bg);

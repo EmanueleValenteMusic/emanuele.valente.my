@@ -374,9 +374,14 @@
 		transition: transform var(--dur-base) var(--ease-out-expo);
 	}
 
-	.proj-img-btn:hover img,
 	.proj-img-btn:focus-visible img {
 		transform: scale(1.025);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.proj-img-btn:hover img {
+			transform: scale(1.025);
+		}
 	}
 
 	.proj-figure figcaption {

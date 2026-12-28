@@ -10,6 +10,7 @@
 <script lang="ts">
 	import type { UiStrings } from '$lib/types/i18n';
 	import { itUi } from '$lib/i18n/it/ui';
+	import { evaluateSwipe, getAdjacentIndices } from '$lib/logic/swipe';
 
 	type Props = {
 		items: LightboxImage[];
@@ -24,6 +25,29 @@
 	let current = $derived(activeIndex !== null ? (items[activeIndex] ?? null) : null);
 	let hasMultiple = $derived(items.length > 1);
 	let closeBtn = $state<HTMLButtonElement | null>(null);
+	let stageEl = $state<HTMLDivElement | null>(null);
+
+	let dragX = $state(0);
+	let isDragging = $state(false);
+
+	let startX = 0;
+	let startY = 0;
+	let lastDy = 0;
+	let startTime = 0;
+	let axis: 'none' | 'x' | 'y' = 'none';
+	let tracking = false;
+
+	function isViewportZoomed(): boolean {
+		return (window.visualViewport?.scale ?? 1) > 1.05;
+	}
+
+	function resetDrag() {
+		tracking = false;
+		axis = 'none';
+		lastDy = 0;
+		isDragging = false;
+		dragX = 0;
+	}
 
 	function prev() {
 		if (activeIndex === null || !hasMultiple || !onSelect) return;
@@ -50,12 +74,99 @@
 	}
 
 	$effect(() => {
+		const el = stageEl;
+		if (!el || !hasMultiple || !onSelect) return;
+
+		const onTouchStart = (e: TouchEvent) => {
+			if (e.touches.length !== 1 || isViewportZoomed()) {
+				resetDrag();
+				return;
+			}
+			const touch = e.touches[0];
+			if (!touch) return;
+			startX = touch.clientX;
+			startY = touch.clientY;
+			lastDy = 0;
+			startTime = performance.now();
+			axis = 'none';
+			tracking = true;
+			isDragging = false;
+			dragX = 0;
+		};
+
+		const onTouchMove = (e: TouchEvent) => {
+			if (!tracking) return;
+			if (e.touches.length > 1 || isViewportZoomed()) {
+				resetDrag();
+				return;
+			}
+			const touch = e.touches[0];
+			if (!touch) return;
+			const dx = touch.clientX - startX;
+			const dy = touch.clientY - startY;
+			lastDy = dy;
+
+			if (axis === 'none' && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+				axis = Math.abs(dx) > Math.abs(dy) * 1.15 ? 'x' : 'y';
+			}
+
+			if (axis === 'x') {
+				e.preventDefault();
+				isDragging = true;
+				dragX = dx;
+			}
+		};
+
+		const onTouchEnd = () => {
+			if (!tracking) return;
+			const shouldEval = axis === 'x';
+			const dx = dragX;
+			const dy = lastDy;
+			const durationMs = performance.now() - startTime;
+			resetDrag();
+
+			if (shouldEval) {
+				const dir = evaluateSwipe(dx, dy, durationMs);
+				if (dir === 'next') next();
+				else if (dir === 'prev') prev();
+			}
+		};
+
+		const onTouchCancel = () => {
+			resetDrag();
+		};
+
+		el.addEventListener('touchstart', onTouchStart, { passive: true });
+		el.addEventListener('touchmove', onTouchMove, { passive: false });
+		el.addEventListener('touchend', onTouchEnd, { passive: true });
+		el.addEventListener('touchcancel', onTouchCancel, { passive: true });
+
+		return () => {
+			el.removeEventListener('touchstart', onTouchStart);
+			el.removeEventListener('touchmove', onTouchMove);
+			el.removeEventListener('touchend', onTouchEnd);
+			el.removeEventListener('touchcancel', onTouchCancel);
+		};
+	});
+
+	$effect(() => {
+		if (activeIndex === null || !hasMultiple) return;
+		for (const idx of getAdjacentIndices(activeIndex, items.length)) {
+			const src = items[idx]?.src;
+			if (!src) continue;
+			const preloader = new Image();
+			preloader.src = src;
+		}
+	});
+
+	$effect(() => {
 		if (activeIndex !== null) {
 			const prevOverflow = document.body.style.overflow;
 			document.body.style.overflow = 'hidden';
 			closeBtn?.focus();
 			return () => {
 				document.body.style.overflow = prevOverflow;
+				resetDrag();
 			};
 		}
 	});
@@ -68,7 +179,9 @@
 		class="lightbox"
 		role="dialog"
 		aria-modal="true"
-		aria-label={current.label ? `${ui.lightbox.imageLabelPrefix} ${current.label}` : ui.lightbox.dialogFallback}
+		aria-label={current.label
+			? `${ui.lightbox.imageLabelPrefix} ${current.label}`
+			: ui.lightbox.dialogFallback}
 	>
 		<button
 			type="button"
@@ -84,8 +197,14 @@
 				</button>
 			</div>
 
-			<div class="lightbox-stage">
-				<img src={current.src} alt={current.alt} />
+			<div bind:this={stageEl} class={['lightbox-stage', hasMultiple && 'swipeable']}>
+				<img
+					src={current.src}
+					alt={current.alt}
+					class={isDragging ? 'dragging' : undefined}
+					style:transform={dragX !== 0 ? `translate3d(${dragX}px, 0, 0)` : undefined}
+					draggable={false}
+				/>
 			</div>
 
 			<div class="lightbox-bottom">
@@ -119,7 +238,11 @@
 		z-index: var(--z-lightbox);
 		display: grid;
 		place-items: center;
-		padding: var(--s-4);
+		overscroll-behavior: contain;
+		padding: max(var(--s-4), env(safe-area-inset-top))
+			max(var(--s-4), env(safe-area-inset-right))
+			max(var(--s-4), env(safe-area-inset-bottom))
+			max(var(--s-4), env(safe-area-inset-left));
 		color: #f7f6f2;
 		animation: ev-fade var(--dur-fast) var(--ease-editorial);
 	}
@@ -154,6 +277,11 @@
 		display: grid;
 		place-items: center;
 		min-height: 0;
+		overflow: hidden;
+	}
+
+	.lightbox-stage.swipeable {
+		touch-action: pan-y pinch-zoom;
 	}
 
 	.lightbox-stage img {
@@ -162,6 +290,14 @@
 		height: auto;
 		object-fit: contain;
 		border: 1px solid rgba(247, 246, 242, 0.2);
+		user-select: none;
+		-webkit-user-select: none;
+		-webkit-user-drag: none;
+		transition: transform 180ms var(--ease-out-expo);
+	}
+
+	.lightbox-stage img.dragging {
+		transition: none;
 	}
 
 	.lb-meta {
@@ -173,14 +309,20 @@
 	.lb-nav {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--s-3);
+		gap: var(--s-2);
 		white-space: nowrap;
 	}
 
 	.lb-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 36px;
+		min-width: 36px;
 		color: #f7f6f2;
-		padding: 4px 6px;
+		padding: 6px 10px;
 		font-size: var(--text-xs);
+		-webkit-tap-highlight-color: transparent;
 		transition: color var(--dur-fast) var(--ease-editorial);
 	}
 

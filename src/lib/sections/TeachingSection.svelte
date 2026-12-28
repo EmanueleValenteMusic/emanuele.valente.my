@@ -152,6 +152,10 @@
 			grid-template-columns: 118px 1fr auto;
 			align-items: baseline;
 		}
+
+		.teach-loc {
+			white-space: nowrap;
+		}
 	}
 
 	.teach-head {
@@ -190,10 +194,6 @@
 	.teach-period,
 	.teach-loc {
 		font-size: var(--text-xs);
-	}
-
-	.teach-loc {
-		white-space: nowrap;
 	}
 
 	.teach-role,

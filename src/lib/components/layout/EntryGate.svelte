@@ -128,8 +128,6 @@
 		--accent: #ea6a38;
 		--inv-bg: #f5f4f0;
 		--inv-ink: #080808;
-		--grain-opacity: 0.1;
-		--grain-blend: screen;
 
 		position: fixed;
 		inset: 0;
@@ -139,7 +137,8 @@
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
-		padding: var(--s-4) var(--page-px);
+		padding: max(var(--s-4), env(safe-area-inset-top)) var(--page-px)
+			max(var(--s-4), env(safe-area-inset-bottom));
 		background: #000000;
 		color: var(--ink);
 		transform: translateY(0);
@@ -155,11 +154,10 @@
 		inset: 0;
 		z-index: 2;
 		pointer-events: none;
-		background-image: var(--grain-image);
+		background-image: var(--grain-image-dark);
 		background-repeat: repeat;
 		background-size: 160px 160px;
-		opacity: var(--grain-opacity);
-		mix-blend-mode: var(--grain-blend);
+		opacity: 1;
 	}
 
 	.entry-gate.closed {
