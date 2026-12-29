@@ -152,6 +152,16 @@ export interface UiStrings {
 	};
 	footer: {
 		updated: string;
+		privacyPolicy: string;
+	};
+	privacy: {
+		title: string;
+		subtitle: string;
+		closeAria: string;
+		closeButton: string;
+		updatedLabel: string;
+		contactAction: string;
+		sections: { heading: string; paragraphs: string[] }[];
 	};
 }
 

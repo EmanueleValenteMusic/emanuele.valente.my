@@ -142,6 +142,45 @@ export const enUi: UiStrings = {
 		playYouTubePrefix: 'Play YouTube video:'
 	},
 	footer: {
-		updated: 'updated'
+		updated: 'updated',
+		privacyPolicy: 'Privacy Policy'
+	},
+	privacy: {
+		title: 'Privacy Policy',
+		subtitle: 'Pursuant to Articles 13-14 of Regulation (EU) 2016/679 (GDPR)',
+		closeAria: 'Close privacy policy',
+		closeButton: '[ × CLOSE ]',
+		updatedLabel: 'Last updated: December 2026',
+		contactAction: 'Contact the controller via email ↗',
+		sections: [
+			{
+				heading: '1. Data Controller',
+				paragraphs: [
+					'Emanuele Valente, Genoa (Italy). For any privacy-related request or to exercise your rights, you can contact the controller using the email address in the Contacts section or the button below.'
+				]
+			},
+			{
+				heading: '2. Data Processed and Purposes',
+				paragraphs: [
+					'Static website without profiling: this website uses no profiling cookies, no third-party analytics or tracking pixels (such as Google Analytics or ad pixels), and no web forms that store data in a database.',
+					'Local technical preferences (localStorage): your browser stores locally only your light/dark theme preference (ev-theme) and language choice (ev-locale). These are strictly technical tools exempt from consent under the Italian Data Protection Authority guidelines.',
+					'Navigation data (hosting): this website is hosted on GitHub Pages (GitHub, Inc.). When you visit the site, hosting servers automatically process technical connection data (such as IP address, timestamp, and browser) for security and delivery purposes (legal basis: legitimate interest, Art. 6.1.f GDPR).',
+					'YouTube content: in the Projects section, video thumbnails are loaded from YouTube servers (i.ytimg.com, Google Ireland Ltd. / Google LLC); the embedded player (www.youtube-nocookie.com) is loaded only after an explicit user click on the Play button.',
+					'Voluntary emails: if you choose to send an email, your email address and message content are used solely to respond to your inquiry (legal basis: pre-contractual steps or implied consent to reply).'
+				]
+			},
+			{
+				heading: '3. Data Retention',
+				paragraphs: [
+					'Preferences stored in localStorage remain in your browser until you clear them. Technical hosting logs follow GitHub Pages retention schedules. Any emails received are kept only for as long as needed to handle the correspondence or comply with legal obligations.'
+				]
+			},
+			{
+				heading: '4. Your Rights',
+				paragraphs: [
+					'At any time you may request access to, rectification or erasure of your data, restriction or objection to processing, and data portability (Articles 15-22 GDPR) by contacting the controller. You also have the right to lodge a complaint with the Italian Data Protection Authority (garanteprivacy.it) or your local EU supervisory authority.'
+				]
+			}
+		]
 	}
 };
