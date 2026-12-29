@@ -10,7 +10,12 @@
 <script lang="ts">
 	import type { UiStrings } from '$lib/types/i18n';
 	import { itUi } from '$lib/i18n/it/ui';
-	import { evaluateSwipe, getAdjacentIndices } from '$lib/logic/swipe';
+	import {
+		clampDragOffset,
+		evaluateSwipe,
+		getCarouselIndices,
+		getPreloadIndices
+	} from '$lib/logic/swipe';
 
 	type Props = {
 		items: LightboxImage[];
@@ -20,14 +25,32 @@
 		onSelect?: (index: number) => void;
 	};
 
+	type SettleTarget = 'prev' | 'next' | 'cancel';
+
 	let { items, activeIndex, ui = itUi, onClose, onSelect }: Props = $props();
 
 	let current = $derived(activeIndex !== null ? (items[activeIndex] ?? null) : null);
-	let hasMultiple = $derived(items.length > 1);
+	let hasMultiple = $derived(items.length > 1 && Boolean(onSelect));
+	let carousel = $derived(
+		activeIndex !== null && hasMultiple ? getCarouselIndices(activeIndex, items.length) : null
+	);
+	let slides = $derived(
+		carousel
+			? [
+					{ key: 'prev', item: items[carousel.prev] },
+					{ key: 'current', item: items[carousel.current] },
+					{ key: 'next', item: items[carousel.next] }
+				]
+			: []
+	);
+
 	let closeBtn = $state<HTMLButtonElement | null>(null);
 	let stageEl = $state<HTMLDivElement | null>(null);
+	let trackEl = $state<HTMLDivElement | null>(null);
 
 	let dragX = $state(0);
+	let settleTarget = $state<SettleTarget | null>(null);
+	let stageWidth = $state(0);
 	let isDragging = $state(false);
 
 	let startX = 0;
@@ -36,9 +59,29 @@
 	let startTime = 0;
 	let axis: 'none' | 'x' | 'y' = 'none';
 	let tracking = false;
+	let settleTimer: number | null = null;
+
+	let trackTransform = $derived.by(() => {
+		if (settleTarget === 'next') return 'translate3d(-200%, 0, 0)';
+		if (settleTarget === 'prev') return 'translate3d(0%, 0, 0)';
+		if (settleTarget === 'cancel') return 'translate3d(-100%, 0, 0)';
+		if (dragX !== 0) return `translate3d(calc(-100% + ${dragX}px), 0, 0)`;
+		return 'translate3d(-100%, 0, 0)';
+	});
 
 	function isViewportZoomed(): boolean {
 		return (window.visualViewport?.scale ?? 1) > 1.05;
+	}
+
+	function prefersReducedMotion(): boolean {
+		return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	}
+
+	function clearSettleTimer() {
+		if (settleTimer !== null) {
+			window.clearTimeout(settleTimer);
+			settleTimer = null;
+		}
 	}
 
 	function resetDrag() {
@@ -49,14 +92,49 @@
 		dragX = 0;
 	}
 
+	function commitSettle() {
+		clearSettleTimer();
+		const target = settleTarget;
+		settleTarget = null;
+		resetDrag();
+		if (activeIndex === null || !hasMultiple || !onSelect) return;
+		if (target === 'next') {
+			onSelect((activeIndex + 1) % items.length);
+		} else if (target === 'prev') {
+			onSelect((activeIndex - 1 + items.length) % items.length);
+		}
+	}
+
+	function startSettle(target: SettleTarget) {
+		if (activeIndex === null || !hasMultiple || !onSelect) return;
+		if (settleTarget !== null) {
+			commitSettle();
+		}
+		if (prefersReducedMotion()) {
+			if (target === 'next') onSelect((activeIndex + 1) % items.length);
+			else if (target === 'prev') onSelect((activeIndex - 1 + items.length) % items.length);
+			resetDrag();
+			return;
+		}
+		settleTarget = target;
+		clearSettleTimer();
+		settleTimer = window.setTimeout(commitSettle, 280);
+	}
+
+	function handleTrackTransitionEnd(e: TransitionEvent) {
+		if (e.target !== trackEl || e.propertyName !== 'transform') return;
+		if (settleTarget === null) return;
+		commitSettle();
+	}
+
 	function prev() {
 		if (activeIndex === null || !hasMultiple || !onSelect) return;
-		onSelect((activeIndex - 1 + items.length) % items.length);
+		startSettle('prev');
 	}
 
 	function next() {
 		if (activeIndex === null || !hasMultiple || !onSelect) return;
-		onSelect((activeIndex + 1) % items.length);
+		startSettle('next');
 	}
 
 	function handleKeydown(e: KeyboardEvent) {
@@ -79,11 +157,16 @@
 
 		const onTouchStart = (e: TouchEvent) => {
 			if (e.touches.length !== 1 || isViewportZoomed()) {
-				resetDrag();
+				if (isDragging && dragX !== 0) startSettle('cancel');
+				else resetDrag();
 				return;
+			}
+			if (settleTarget !== null) {
+				commitSettle();
 			}
 			const touch = e.touches[0];
 			if (!touch) return;
+			stageWidth = el.clientWidth || window.innerWidth;
 			startX = touch.clientX;
 			startY = touch.clientY;
 			lastDy = 0;
@@ -113,7 +196,7 @@
 			if (axis === 'x') {
 				e.preventDefault();
 				isDragging = true;
-				dragX = dx;
+				dragX = clampDragOffset(dx, stageWidth);
 			}
 		};
 
@@ -123,17 +206,30 @@
 			const dx = dragX;
 			const dy = lastDy;
 			const durationMs = performance.now() - startTime;
-			resetDrag();
+			tracking = false;
+			axis = 'none';
+			isDragging = false;
 
 			if (shouldEval) {
 				const dir = evaluateSwipe(dx, dy, durationMs);
-				if (dir === 'next') next();
-				else if (dir === 'prev') prev();
+				if (dir === 'next') startSettle('next');
+				else if (dir === 'prev') startSettle('prev');
+				else if (dx !== 0) startSettle('cancel');
+				else dragX = 0;
+			} else {
+				dragX = 0;
 			}
 		};
 
 		const onTouchCancel = () => {
-			resetDrag();
+			if (isDragging && dragX !== 0) {
+				tracking = false;
+				axis = 'none';
+				isDragging = false;
+				startSettle('cancel');
+			} else {
+				resetDrag();
+			}
 		};
 
 		el.addEventListener('touchstart', onTouchStart, { passive: true });
@@ -151,7 +247,7 @@
 
 	$effect(() => {
 		if (activeIndex === null || !hasMultiple) return;
-		for (const idx of getAdjacentIndices(activeIndex, items.length)) {
+		for (const idx of getPreloadIndices(activeIndex, items.length)) {
 			const src = items[idx]?.src;
 			if (!src) continue;
 			const preloader = new Image();
@@ -166,6 +262,8 @@
 			closeBtn?.focus();
 			return () => {
 				document.body.style.overflow = prevOverflow;
+				clearSettleTimer();
+				settleTarget = null;
 				resetDrag();
 			};
 		}
@@ -198,13 +296,28 @@
 			</div>
 
 			<div bind:this={stageEl} class={['lightbox-stage', hasMultiple && 'swipeable']}>
-				<img
-					src={current.src}
-					alt={current.alt}
-					class={isDragging ? 'dragging' : undefined}
-					style:transform={dragX !== 0 ? `translate3d(${dragX}px, 0, 0)` : undefined}
-					draggable={false}
-				/>
+				{#if hasMultiple && carousel}
+					<div
+						bind:this={trackEl}
+						class={['carousel-track', settleTarget !== null && 'settling']}
+						style:transform={trackTransform}
+						ontransitionend={handleTrackTransitionEnd}
+					>
+						{#each slides as slide (slide.key)}
+							<div class="carousel-slide" aria-hidden={slide.key !== 'current'}>
+								{#if slide.item}
+									<img
+										src={slide.item.src}
+										alt={slide.key === 'current' ? slide.item.alt : ''}
+										draggable={false}
+									/>
+								{/if}
+							</div>
+						{/each}
+					</div>
+				{:else}
+					<img class="single-img" src={current.src} alt={current.alt} draggable={false} />
+				{/if}
 			</div>
 
 			<div class="lightbox-bottom">
@@ -274,17 +387,41 @@
 	}
 
 	.lightbox-stage {
+		position: relative;
+		width: 100%;
+		min-height: 0;
 		display: grid;
 		place-items: center;
-		min-height: 0;
 		overflow: hidden;
 	}
 
 	.lightbox-stage.swipeable {
+		display: block;
 		touch-action: pan-y pinch-zoom;
 	}
 
-	.lightbox-stage img {
+	.carousel-track {
+		display: flex;
+		width: 100%;
+		will-change: transform;
+		transition: none;
+	}
+
+	.carousel-track.settling {
+		transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.carousel-slide {
+		flex: 0 0 100%;
+		width: 100%;
+		display: grid;
+		place-items: center;
+		padding-inline: 8px;
+	}
+
+	.carousel-slide img,
+	.single-img {
+		max-width: 100%;
 		max-height: 78dvh;
 		width: auto;
 		height: auto;
@@ -293,11 +430,6 @@
 		user-select: none;
 		-webkit-user-select: none;
 		-webkit-user-drag: none;
-		transition: transform 180ms var(--ease-out-expo);
-	}
-
-	.lightbox-stage img.dragging {
-		transition: none;
 	}
 
 	.lb-meta {
