@@ -52,6 +52,7 @@
 	let settleTarget = $state<SettleTarget | null>(null);
 	let stageWidth = $state(0);
 	let isDragging = $state(false);
+	let chromeHidden = $derived(isDragging || settleTarget !== null);
 
 	let startX = 0;
 	let startY = 0;
@@ -288,7 +289,7 @@
 			onclick={onClose}
 		></button>
 		<div class="lightbox-inner">
-			<div class="lightbox-top caps tnum">
+			<div class={['lightbox-top caps tnum', chromeHidden && 'chrome-hidden']}>
 				<span>{current.label ?? ''}</span>
 				<button bind:this={closeBtn} type="button" class="lb-btn" onclick={onClose}>
 					{ui.lightbox.closeButton}
@@ -320,7 +321,7 @@
 				{/if}
 			</div>
 
-			<div class="lightbox-bottom">
+			<div class={['lightbox-bottom', chromeHidden && 'chrome-hidden']}>
 				<div class="lb-meta">
 					{#if current.caption}
 						<span class="lb-info">{current.caption}</span>
@@ -348,9 +349,11 @@
 	.lightbox {
 		position: fixed;
 		inset: 0;
+		height: 100dvh;
 		z-index: var(--z-lightbox);
-		display: grid;
-		place-items: center;
+		display: flex;
+		justify-content: center;
+		align-items: stretch;
 		overscroll-behavior: contain;
 		padding: max(var(--s-4), env(safe-area-inset-top))
 			max(var(--s-4), env(safe-area-inset-right))
@@ -370,7 +373,7 @@
 		position: relative;
 		z-index: 1;
 		width: min(1100px, 100%);
-		max-height: 94dvh;
+		height: 100%;
 		display: flex;
 		flex-direction: column;
 		gap: var(--s-3);
@@ -378,31 +381,43 @@
 
 	.lightbox-top,
 	.lightbox-bottom {
+		flex: 0 0 auto;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--s-4);
+		min-height: 36px;
 		font-size: var(--text-xs);
 		color: rgba(247, 246, 242, 0.78);
+		opacity: 1;
+		transition: opacity 240ms var(--ease-editorial) 60ms;
+	}
+
+	.lightbox-top.chrome-hidden,
+	.lightbox-bottom.chrome-hidden {
+		opacity: 0;
+		transition: opacity 100ms ease-out 0ms;
 	}
 
 	.lightbox-stage {
 		position: relative;
+		flex: 1 1 0;
 		width: 100%;
 		min-height: 0;
-		display: grid;
-		place-items: center;
+		display: flex;
+		align-items: center;
+		justify-content: center;
 		overflow: hidden;
 	}
 
 	.lightbox-stage.swipeable {
-		display: block;
 		touch-action: pan-y pinch-zoom;
 	}
 
 	.carousel-track {
 		display: flex;
 		width: 100%;
+		height: 100%;
 		will-change: transform;
 		transition: none;
 	}
@@ -414,15 +429,17 @@
 	.carousel-slide {
 		flex: 0 0 100%;
 		width: 100%;
-		display: grid;
-		place-items: center;
+		height: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
 		padding-inline: 8px;
 	}
 
 	.carousel-slide img,
 	.single-img {
 		max-width: 100%;
-		max-height: 78dvh;
+		max-height: 100%;
 		width: auto;
 		height: auto;
 		object-fit: contain;
